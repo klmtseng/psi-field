@@ -35,6 +35,8 @@
 
 **互斥規則**（§6.2）：同組互斥旗標不可同時活躍，validator 強制。
 
+> **命名慣例（A2 類角色遭遇旗標）**：A2 類角色遭遇事件（§3.2 A2 錨點、§8.1 Check 6）所種下的旗標必須以 `person_` 前綴命名（如 `person_encountered`、`person_lost`）。validator Check 6 依此前綴識別 A2 類事件並強制要求 `onceOnly: true`。未以 `person_` 開頭的旗標不受此強制，即使語義上代表角色遭遇。
+
 ---
 
 ## Instance
@@ -151,3 +153,5 @@
 | `flags` | string[] | — | 所需旗標 id 陣列（all required）**[推斷]** |
 | `resources` | object | — | `{ resourceId: { gte?: integer, lte?: integer } }` **[推斷]** |
 | `resourceCollapse` | string | — | 資源名稱；當該資源觸發 zeroConsequence/maxConsequence 時啟動 **[推斷]** |
+
+> **防誤讀注記（resourceCollapse）**：崩潰結局的實際觸發源是 `instance.resources` 中對應資源的 `zeroConsequence`（或 `maxConsequence`）指向的 ending id；`ending.condition.resourceCollapse` 欄位僅供分類統計與 simulator 辨識用，**不是**引擎觸發崩潰的判斷依據。若兩者 id 不一致，以 `zeroConsequence`/`maxConsequence` 的指向為準。
