@@ -2,7 +2,7 @@
   "id": "PF-E10",
   "type": "compound",
   "baseProbability": 0,
-  "cycleRange": [7, 20],
+  "cycleRange": [18, 20],
   "onceOnly": true,
   "tension": "high",
   "requiredFlags": ["reality_bleed", "obsession"],
@@ -43,7 +43,7 @@
     {
       "id": "B",
       "label": "找一個地方坐下，試著重建那四十分鐘",
-      "effects": { "strain": 8, "insight": 15, "reality": -15 },
+      "effects": { "strain": 45, "insight": 15, "reality": -20 },
       "plantsFlags": [],
       "removesFlags": [],
       "timers": [],

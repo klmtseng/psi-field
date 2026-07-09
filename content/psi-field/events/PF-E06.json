@@ -6,7 +6,7 @@
   "onceOnly": false,
   "tension": "mid",
   "requiredFlags": ["reality_bleed"],
-  "forbiddenFlags": [],
+  "forbiddenFlags": ["reality_grounded"],
   "probabilityModifiers": { "reality_bleed": 30, "obsession": 15, "symbol_found": 10 },
   "frame": "你沒有刻意進入觀測狀態——你只是在等捷運。但在玻璃車廂門的反射裡，你看見了一個縫隙。不是真實空間裡的縫隙，而是反射本身出現了某種不對的地方：蕨類植物從玻璃的折射角生長出來，只在你直視的那一秒存在，然後消失。月台上的其他人沒有任何反應。你繼續等車，試圖確認這不是疲勞引起的視覺偏差。但你知道它不是。",
   "stateModifiers": [
@@ -27,7 +27,7 @@
       "id": "A",
       "label": "用手機拍下玻璃門的反射",
       "effects": { "insight": 8, "strain": 3, "reality": -5 },
-      "plantsFlags": [],
+      "plantsFlags": ["reality_grounded"],
       "removesFlags": [],
       "timers": [],
       "consequence": {
@@ -38,8 +38,8 @@
     {
       "id": "B",
       "label": "閉上眼睛，試著主動召喚那個縫隙",
-      "effects": { "resonance": 15, "strain": 5, "reality": -8 },
-      "plantsFlags": [],
+      "effects": { "resonance": 15, "strain": 10, "reality": -12 },
+      "plantsFlags": ["reality_grounded"],
       "removesFlags": [],
       "timers": [],
       "consequence": {
@@ -51,7 +51,7 @@
       "id": "C",
       "label": "什麼都不做，讓它過去",
       "effects": { "reality": 10, "resonance": -5, "strain": 3 },
-      "plantsFlags": [],
+      "plantsFlags": ["reality_grounded"],
       "removesFlags": [],
       "timers": [],
       "consequence": {

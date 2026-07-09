@@ -43,7 +43,7 @@
     {
       "id": "B",
       "label": "用手指描摹刻痕，試著感受材質",
-      "effects": { "resonance": 20, "strain": 8, "reality": -15 },
+      "effects": { "resonance": 20, "strain": 10, "reality": -20 },
       "plantsFlags": ["symbol_found", "reality_bleed"],
       "removesFlags": [],
       "timers": [],

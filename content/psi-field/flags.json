@@ -61,5 +61,12 @@
     "group": "choice",
     "mutex": [],
     "description": "漫遊者選擇放下觀測，讓節點在無人凝視中保持潛在狀態"
+  },
+  {
+    "id": "reality_grounded",
+    "name": "現實錨定",
+    "group": "perception",
+    "mutex": [],
+    "description": "漫遊者主動讓疊加態影像消退，重新錨定於現實層，滲透暫時停止"
   }
 ]

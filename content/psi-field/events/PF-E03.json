@@ -38,7 +38,7 @@
     {
       "id": "B",
       "label": "摘下一片葉子，試著帶回來",
-      "effects": { "insight": 10, "strain": 7, "reality": -10, "resonance": 15 },
+      "effects": { "insight": 10, "strain": 10, "reality": -15, "resonance": 15 },
       "plantsFlags": ["reality_bleed"],
       "removesFlags": [],
       "timers": [],

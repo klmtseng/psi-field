@@ -18,7 +18,7 @@
     {
       "id": "A",
       "label": "撐住，不要逃",
-      "effects": { "strain": 5, "resonance": 15, "insight": 10 },
+      "effects": { "strain": 15, "resonance": 15, "insight": 10 },
       "plantsFlags": ["person_encountered", "reality_bleed"],
       "removesFlags": [],
       "timers": [],
@@ -30,7 +30,7 @@
     {
       "id": "B",
       "label": "立刻脫離",
-      "effects": { "strain": 5, "reality": -10 },
+      "effects": { "strain": 10, "reality": -15 },
       "plantsFlags": ["person_encountered", "person_lost"],
       "removesFlags": [],
       "timers": [
