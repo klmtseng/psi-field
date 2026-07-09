@@ -2,8 +2,8 @@
 
 **Instance:** `psi-field`  
 **Runs:** 1000  
-**Base seed:** 123  
-**Generated:** 2026-07-09T22:10:49.919Z  
+**Base seed:** 42  
+**Generated:** 2026-07-09T22:16:46.761Z  
 
 ## 1. Event Trigger Rates
 
@@ -13,22 +13,22 @@
 | PF-E02 | 深夜。你躺在床上，不打算入睡。你把意識收窄，試圖找回白天的那… | seed | 100.0% | ok |
 | PF-E03 | 今晚的節點比前幾次都穩定。你的視角落在一片空地的邊緣——那裡… | reactive | 100.0% | ok |
 | PF-E04 | 這次的畫面比以往都清楚。你的視角飄進一個室內空間……有一個人… | reactive | 100.0% | ok |
-| PF-E05 | 你回到那個室內空間——或者說，你試圖回到它。節點還在，結構還… | reactive | 48.3% | ok |
-| PF-E06 | 你沒有刻意進入觀測狀態——你只是在等捷運。但在玻璃車廂門的反… | reactive | 53.9% | ok |
+| PF-E05 | 你回到那個室內空間——或者說，你試圖回到它。節點還在，結構還… | reactive | 48.2% | ok |
+| PF-E06 | 你沒有刻意進入觀測狀態——你只是在等捷運。但在玻璃車廂門的反… | reactive | 51.6% | ok |
 | PF-E07 | 你把所有的觀測紀錄攤開在桌上——手寫的、打字的、用手機錄音轉… | reactive | 100.0% | ok |
-| PF-E08 | 你在觀測世界的某個建築外牆看見了一組數字。不是符號系統的文字… | compound | 24.1% | ok |
-| PF-E09 | 你去了那個新竹空地。白天，晴天，一切都非常正常——雜草、土地… | compound | 8.9% | ok |
-| PF-E10 | 你不記得今天早上是怎麼出門的。你站在一個交叉路口，包包在肩上… | compound | 37.3% | ok |
+| PF-E08 | 你在觀測世界的某個建築外牆看見了一組數字。不是符號系統的文字… | compound | 25.3% | ok |
+| PF-E09 | 你去了那個新竹空地。白天，晴天，一切都非常正常——雜草、土地… | compound | 10.1% | ok |
+| PF-E10 | 你不記得今天早上是怎麼出門的。你站在一個交叉路口，包包在肩上… | compound | 33.4% | ok |
 
 ## 2. Ending Reachability
 
 | Ending ID | Name | Reach Rate | Status |
 |-----------|------|-----------|--------|
 | (none/maxCycle) | — | 0.0% | — |
-| collapse | 身體崩潰 | 14.8% | ok |
-| confirmation | 不是幻覺 | 8.9% | ok |
+| collapse | 身體崩潰 | 14.5% | ok |
+| confirmation | 不是幻覺 | 10.1% | ok |
 | dissolution | 現實感消解 | 1.4% | ok |
-| quiet_life | 放下 | 24.7% | ok |
+| quiet_life | 放下 | 23.8% | ok |
 | unfinished_observation | 未完成的觀測 | 50.2% | ok |
 
 ## 3. Resource Death-Spiral Rate
@@ -54,7 +54,7 @@
 
 | Metric | Value |
 |--------|-------|
-| Avg active flags at game end | 4.69 |
+| Avg active flags at game end | 4.71 |
 | Avg active timers at game end | 0.00 |
 
 ## 6. In-Run Event Repetition
