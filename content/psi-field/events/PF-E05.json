@@ -2,7 +2,7 @@
   "id": "PF-E05",
   "type": "reactive",
   "baseProbability": 5,
-  "cycleRange": [4, 20],
+  "cycleRange": [4, 14],
   "onceOnly": false,
   "tension": "mid",
   "requiredFlags": ["person_lost"],
@@ -28,7 +28,7 @@
       "label": "仔細搜索房間的每個角落，找任何遺留的痕跡",
       "effects": { "insight": 10, "strain": 5, "reality": -8 },
       "plantsFlags": ["obsession"],
-      "removesFlags": [],
+      "removesFlags": ["person_lost"],
       "timers": [],
       "consequence": {
         "base": "你找到了一些東西——不是那個人，而是牆上裝置的一個細節，在你第一次觀測時被忽略的刻痕。你把它記下來，但你不確定這是新的訊息，還是你的大腦在空洞中自動填充意義。",
@@ -40,7 +40,7 @@
       "label": "承認這個節點已經關閉，換個方向",
       "effects": { "reality": 8, "strain": 5, "resonance": -5 },
       "plantsFlags": [],
-      "removesFlags": ["obsession"],
+      "removesFlags": ["obsession", "person_lost"],
       "timers": [],
       "consequence": {
         "base": "你放開了對這個空間的注意力，讓節點自然消退。有些事情在你選擇退出的那一刻就已經決定了。承認這一點比繼續尋找要難一些，但它讓你的呼吸稍微平穩了下來。",
