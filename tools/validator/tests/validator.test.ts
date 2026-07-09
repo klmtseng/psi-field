@@ -177,6 +177,41 @@ test("Check 3b – flag-leak: flag referenced only by ending condition.flags is 
   );
 });
 
+// ─── Malformed JSON: structured error not raw stacktrace (VA Fix 8) ─────────
+
+test("malformed JSON in flags.json returns structured error message (not raw stacktrace)", () => {
+  const result = validate(fixture("malformed-json"));
+  const errs = result.diags.filter(d => d.level === "error" && d.check === "schema");
+  assert.ok(errs.length > 0, `Expected schema errors from malformed JSON, got none. Diags: ${JSON.stringify(result.diags)}`);
+  // Should mention the filename
+  const msgs = errs.map(d => d.message).join("\n");
+  assert.ok(
+    msgs.includes("flags.json"),
+    `Expected error message to name the file 'flags.json'. Got:\n${msgs}`
+  );
+  // Should NOT be a raw Node.js stacktrace (no "SyntaxError: Unexpected token" starting the message)
+  assert.ok(
+    !msgs.includes("at JSON.parse"),
+    `Error message should not contain raw stacktrace. Got:\n${msgs}`
+  );
+  // Should include the word "invalid JSON" or "invalid json" (case-insensitive)
+  assert.ok(
+    msgs.toLowerCase().includes("invalid json"),
+    `Error message should include "invalid JSON". Got:\n${msgs}`
+  );
+});
+
+test("malformed JSON in events/ file returns structured error per file", () => {
+  const result = validate(fixture("malformed-json"));
+  const errs = result.diags.filter(d => d.level === "error" && d.check === "schema");
+  const msgs = errs.map(d => d.message).join("\n");
+  // Should mention E01.json
+  assert.ok(
+    msgs.includes("E01.json"),
+    `Expected error message to name 'E01.json'. Got:\n${msgs}`
+  );
+});
+
 // ─── Epoch of Ashes official fixture: 0 errors ───────────────────────────────
 
 test("Epoch of Ashes fixture: 0 errors (warnings allowed)", () => {

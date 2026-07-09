@@ -215,7 +215,21 @@ function validateEndingSchema(en: unknown, idx: number): Diag[] {
 // ─── Load instance data ─────────────────────────────────────────────────────
 
 function loadJson<T>(path: string): T {
-  return JSON.parse(readFileSync(path, "utf-8")) as T;
+  const raw = readFileSync(path, "utf-8");
+  try {
+    return JSON.parse(raw) as T;
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : String(err);
+    // Throw a structured error that loadInstance can catch and convert to a Diag
+    throw new JsonParseError(path, msg);
+  }
+}
+
+class JsonParseError extends Error {
+  constructor(public readonly filePath: string, public readonly parseMessage: string) {
+    super(`Invalid JSON in '${filePath}': ${parseMessage}`);
+    this.name = "JsonParseError";
+  }
 }
 
 function loadInstance(dir: string): {
@@ -226,10 +240,33 @@ function loadInstance(dir: string): {
   diags: Diag[];
 } {
   const diags: Diag[] = [];
+  let instance!: Instance;
+  let flagsRaw: unknown[] = [];
+  let endingsRaw: unknown[] = [];
 
-  const instance = loadJson<Instance>(join(dir, "instance.json"));
-  const flagsRaw = loadJson<unknown[]>(join(dir, "flags.json"));
-  const endingsRaw = loadJson<unknown[]>(join(dir, "endings.json"));
+  // Helper: load a single file, push structured error on parse failure
+  function tryLoad<T>(filePath: string, fallback: T): T {
+    try {
+      return loadJson<T>(filePath);
+    } catch (err) {
+      if (err instanceof JsonParseError) {
+        const relPath = filePath.replace(dir + "/", "");
+        diags.push({
+          level: "error",
+          check: "schema",
+          message: `ERROR [schema] ${relPath}: invalid JSON — ${err.parseMessage}`,
+        });
+      } else {
+        const relPath = filePath.replace(dir + "/", "");
+        diags.push({ level: "error", check: "schema", message: `ERROR [schema] ${relPath}: file unreadable` });
+      }
+      return fallback;
+    }
+  }
+
+  instance = tryLoad<Instance>(join(dir, "instance.json"), {} as Instance);
+  flagsRaw = tryLoad<unknown[]>(join(dir, "flags.json"), []);
+  endingsRaw = tryLoad<unknown[]>(join(dir, "endings.json"), []);
 
   // Load events from events/ directory
   const eventsDir = join(dir, "events");
@@ -237,7 +274,19 @@ function loadInstance(dir: string): {
   try {
     const files = readdirSync(eventsDir).filter(f => f.endsWith(".json")).sort();
     for (const f of files) {
-      eventsRaw.push(loadJson(join(eventsDir, f)));
+      try {
+        eventsRaw.push(loadJson(join(eventsDir, f)));
+      } catch (err) {
+        if (err instanceof JsonParseError) {
+          diags.push({
+            level: "error",
+            check: "schema",
+            message: `ERROR [schema] events/${f}: invalid JSON — ${err.parseMessage}`,
+          });
+        } else {
+          diags.push({ level: "error", check: "schema", message: `ERROR [schema] events/${f}: file unreadable` });
+        }
+      }
     }
   } catch {
     diags.push({ level: "error", check: "schema", message: "events/ directory missing or unreadable" });
@@ -490,14 +539,8 @@ function checkTimerComplexity(events: Event[]): Diag[] {
       for (const t of ch.timers) {
         allTimers.push({ eventId: ev.id, choiceId: ch.id, timer: t });
         totalMaxTimers++;
-        // Check individual timer delay
-        if (t.delayCycles > 4) {
-          diags.push({
-            level: "warning",
-            check: "timer-complexity",
-            message: `Timer '${t.id}' in event '${ev.id}' has delayCycles=${t.delayCycles} exceeding §6.2 max of 4`,
-          });
-        }
+        // Note: delayCycles > 4 is already caught as an ERROR in Check 1 (validateTimerSchema),
+        // so no duplicate warning is needed here.
       }
     }
   }
