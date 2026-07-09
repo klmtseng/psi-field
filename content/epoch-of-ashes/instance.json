@@ -3,9 +3,9 @@
   "name": "灰燼紀元（Epoch of Ashes）",
   "maxCycle": 20,
   "resources": {
-    "treasury":  { "name": "財政",   "initial": 90, "zeroConsequence": "ending:bankruptcy",    "maxConsequence": null },
+    "treasury":  { "name": "財政",   "initial": 60, "zeroConsequence": "ending:bankruptcy",    "maxConsequence": null },
     "military":  { "name": "軍事",   "initial": 50, "zeroConsequence": "ending:defenseless",   "maxConsequence": null },
-    "stability": { "name": "民心",   "initial": 95, "zeroConsequence": "ending:revolution",    "maxConsequence": null },
-    "starDust":  { "name": "星屑",   "initial": 65, "zeroConsequence": null,                   "maxConsequence": null }
+    "stability": { "name": "民心",   "initial": 55, "zeroConsequence": "ending:revolution",    "maxConsequence": null },
+    "starDust":  { "name": "星屑",   "initial": 50, "zeroConsequence": null,                   "maxConsequence": null }
   }
 }

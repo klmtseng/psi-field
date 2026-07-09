@@ -15,7 +15,7 @@
     {
       "id": "A",
       "label": "接受方案——降稅換保護，但要求議會審查合約",
-      "effects": { "treasury": -15, "military": 10, "stability": 5 },
+      "effects": { "treasury": -10, "military": 10, "stability": 5 },
       "plantsFlags": ["trade_debt", "council_scrutiny"],
       "removesFlags": ["iron_expand"],
       "timers": [],
@@ -27,7 +27,7 @@
     {
       "id": "B",
       "label": "拒絕，維持現行稅率",
-      "effects": { "treasury": 10, "stability": -10 },
+      "effects": { "treasury": 10, "stability": -7 },
       "plantsFlags": [],
       "removesFlags": [],
       "timers": [],

@@ -15,7 +15,7 @@
     {
       "id": "A",
       "label": "傾全力救援，不計代價",
-      "effects": { "treasury": -20, "stability": 20, "military": -5 },
+      "effects": { "treasury": -12, "stability": 20, "military": -5 },
       "plantsFlags": [],
       "removesFlags": [],
       "timers": [],
@@ -39,7 +39,7 @@
     {
       "id": "C",
       "label": "封鎖消息，以設備故障結案",
-      "effects": { "stability": -20, "starDust": 10 },
+      "effects": { "stability": -9, "starDust": 10 },
       "plantsFlags": ["under_armed"],
       "removesFlags": [],
       "timers": [],

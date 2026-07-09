@@ -62,7 +62,7 @@
     {
       "id": "C",
       "label": "拒絕，援引地方自治條款",
-      "effects": { "stability": -15, "starDust": -10 },
+      "effects": { "stability": -10, "starDust": -10 },
       "plantsFlags": ["central_doubt"],
       "removesFlags": [],
       "timers": [],

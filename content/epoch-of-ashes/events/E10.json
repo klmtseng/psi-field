@@ -26,7 +26,7 @@
     {
       "id": "A",
       "label": "允許撤離，提供護送",
-      "effects": { "military": -10, "stability": -15, "starDust": 10 },
+      "effects": { "military": -8, "stability": -10, "starDust": 10 },
       "plantsFlags": [],
       "removesFlags": [],
       "timers": [],
@@ -38,7 +38,7 @@
     {
       "id": "B",
       "label": "攔截曙光號，要求返回",
-      "effects": { "military": 10, "stability": -20, "treasury": -10 },
+      "effects": { "military": 10, "stability": -14, "treasury": -8 },
       "plantsFlags": [],
       "removesFlags": ["reform_seed"],
       "timers": [],

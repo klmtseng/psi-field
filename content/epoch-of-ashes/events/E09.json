@@ -26,7 +26,7 @@
     {
       "id": "A",
       "label": "軍事鎮壓",
-      "effects": { "military": -20, "stability": -25, "treasury": -15 },
+      "effects": { "military": -20, "stability": -12, "treasury": -10 },
       "plantsFlags": [],
       "removesFlags": [],
       "timers": [],
@@ -38,7 +38,7 @@
     {
       "id": "B",
       "label": "接受核心訴求，以改革換取撤退",
-      "effects": { "stability": 20, "treasury": -20, "starDust": 5 },
+      "effects": { "stability": 20, "treasury": -14, "starDust": 5 },
       "plantsFlags": ["reform_seed"],
       "removesFlags": ["under_armed", "trade_debt"],
       "timers": [],

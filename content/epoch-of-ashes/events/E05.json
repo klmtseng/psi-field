@@ -30,7 +30,7 @@
     {
       "id": "A",
       "label": "授權鐵衛清查行動",
-      "effects": { "military": 15, "stability": -20, "treasury": -10 },
+      "effects": { "military": 15, "stability": -8, "treasury": -5 },
       "plantsFlags": [],
       "removesFlags": [],
       "timers": [],

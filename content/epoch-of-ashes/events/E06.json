@@ -30,7 +30,7 @@
     {
       "id": "A",
       "label": "全力出擊，派遣主力艦隊驅散集結",
-      "effects": { "military": -15, "treasury": -15, "stability": 10 },
+      "effects": { "military": -15, "treasury": -10, "stability": 10 },
       "plantsFlags": ["morale_high"],
       "removesFlags": ["pirate_emboldened", "trade_debt"],
       "timers": [],
@@ -42,7 +42,7 @@
     {
       "id": "B",
       "label": "談判，承認流寇的部分訴求換取撤退",
-      "effects": { "treasury": -10, "stability": -5, "starDust": 5 },
+      "effects": { "treasury": -6, "stability": -5, "starDust": 5 },
       "plantsFlags": [],
       "removesFlags": [],
       "timers": [],
@@ -54,7 +54,7 @@
     {
       "id": "C",
       "label": "向中央求援",
-      "effects": { "stability": -10, "starDust": -10 },
+      "effects": { "stability": -7, "starDust": -10 },
       "plantsFlags": ["central_doubt"],
       "removesFlags": [],
       "timers": [],

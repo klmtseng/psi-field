@@ -39,7 +39,7 @@
     {
       "id": "C",
       "label": "封鎖消息，暗中懷疑流寇所為",
-      "effects": { "stability": -10, "starDust": -5 },
+      "effects": { "stability": -7, "starDust": -5 },
       "plantsFlags": ["pirate_emboldened"],
       "removesFlags": [],
       "timers": [],
