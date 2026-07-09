@@ -20,6 +20,10 @@
       "minimum": 1,
       "description": "Maximum number of game cycles"
     },
+    "defaultEnding": {
+      "type": "string",
+      "description": "Ending id to return when maxCycle is reached and no ending condition is satisfied; if absent, game ends with null ending (existing behaviour)"
+    },
     "resources": {
       "type": "object",
       "description": "Resource definitions (key = resource id)",

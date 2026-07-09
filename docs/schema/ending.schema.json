@@ -39,6 +39,11 @@
         "resourceCollapse": {
           "type": "string",
           "description": "Resource id whose zero/max consequence triggers this ending"
+        },
+        "forbiddenFlags": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Any active flag in this list disqualifies this ending from being triggered"
         }
       },
       "description": "Ending trigger condition"

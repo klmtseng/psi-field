@@ -46,6 +46,7 @@
 | `id` | string | ✓ | 唯一識別符 |
 | `name` | string | ✓ | 顯示名稱 |
 | `maxCycle` | integer | ✓ | 最大遊戲循環數 |
+| `defaultEnding` | string | — | maxCycle 到達且無結局條件成立時回傳的結局 id；未指定則維持現行 null 行為 |
 | `resources` | object | ✓ | 資源定義映射（key = resource id） |
 | `resources[key].name` | string | ✓ | 資源顯示名稱 |
 | `resources[key].initial` | integer | ✓ | 初始值 |
@@ -65,6 +66,7 @@
 | `onceOnly` | boolean | ✓ | 觸發後是否永久移出事件池 |
 | `tension` | "high"\|"mid"\|"low"\|"rest" | ✓ | 張力標記（§6.7） |
 | `requiredFlags` | string[] | ✓ | 全部滿足才解鎖（compound 核心機制） |
+| `requiredResources` | object | — | `{ resourceId: { gte?: integer, lte?: integer } }` 資源門檻；任一不滿足 → 機率 0（與 requiredFlags 同層，在 calcProbability 檢查）；引用的資源名必須存在於 instance.resources（validator error） |
 | `forbiddenFlags` | string[] | ✓ | 任一存在則排除 |
 | `probabilityModifiers` | object | ✓ | `{ flagId: integer }` 活躍旗標對機率的加減 |
 | `frame` | string | ✓ | 固定情境描述（Layer 1） |
@@ -153,5 +155,12 @@
 | `flags` | string[] | — | 所需旗標 id 陣列（all required）**[推斷]** |
 | `resources` | object | — | `{ resourceId: { gte?: integer, lte?: integer } }` **[推斷]** |
 | `resourceCollapse` | string | — | 資源名稱；當該資源觸發 zeroConsequence/maxConsequence 時啟動 **[推斷]** |
+| `forbiddenFlags` | string[] | — | 任一列出旗標活躍則該結局不成立（engine checkEndings 支援）；引用旗標必須已定義（validator error） |
 
 > **防誤讀注記（resourceCollapse）**：崩潰結局的實際觸發源是 `instance.resources` 中對應資源的 `zeroConsequence`（或 `maxConsequence`）指向的 ending id；`ending.condition.resourceCollapse` 欄位僅供分類統計與 simulator 辨識用，**不是**引擎觸發崩潰的判斷依據。若兩者 id 不一致，以 `zeroConsequence`/`maxConsequence` 的指向為準。
+
+---
+
+## 變更記錄
+
+- 2026-07-09 使用者批准新增 requiredResources / forbiddenFlags / defaultEnding 三選填欄位

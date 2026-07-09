@@ -47,6 +47,18 @@
       "items": { "type": "string" },
       "description": "All must be active to unlock event (compound core)"
     },
+    "requiredResources": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "gte": { "type": "integer" },
+          "lte": { "type": "integer" }
+        }
+      },
+      "description": "Resource threshold conditions; any unsatisfied constraint → probability 0 (checked alongside requiredFlags)"
+    },
     "forbiddenFlags": {
       "type": "array",
       "items": { "type": "string" },
