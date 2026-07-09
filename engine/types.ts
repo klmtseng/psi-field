@@ -23,6 +23,8 @@ export interface Instance {
   name: string;
   maxCycle: number;
   resources: Record<string, ResourceDef>;
+  /** Ending id to return when maxCycle is reached with no ending satisfied. Absent = null (existing behaviour). */
+  defaultEnding?: string;
 }
 
 export interface Timer {
@@ -67,6 +69,8 @@ export interface Event {
   onceOnly: boolean;
   tension: "high" | "mid" | "low" | "rest";
   requiredFlags: string[];
+  /** Resource threshold conditions; any unsatisfied constraint → probability 0 */
+  requiredResources?: Record<string, { gte?: number; lte?: number }>;
   forbiddenFlags: string[];
   probabilityModifiers: Record<string, number>;
   frame: string;
@@ -79,6 +83,8 @@ export interface EndingCondition {
   flags?: string[];
   resources?: Record<string, { gte?: number; lte?: number }>;
   resourceCollapse?: string;
+  /** Any active flag in this list disqualifies this ending */
+  forbiddenFlags?: string[];
 }
 
 export interface Ending {

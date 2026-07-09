@@ -125,6 +125,12 @@ function checkEndings(
       continue;
     }
 
+    // forbiddenFlags: any active disqualifies this ending
+    if (cond.forbiddenFlags && cond.forbiddenFlags.length > 0) {
+      const blocked = cond.forbiddenFlags.some(f => state.activeFlags.has(f));
+      if (blocked) continue;
+    }
+
     // Flag + resource condition endings
     let flagsOk = true;
     if (cond.flags && cond.flags.length > 0) {
@@ -213,6 +219,7 @@ export function runCycle(
     activeFlags: state.activeFlags,
     currentCycle: state.cycle,
     triggeredOnceOnly: state.triggeredOnceOnly,
+    resources: state.resources,
   };
 
   const candidates: Event[] = [];
@@ -339,7 +346,10 @@ export function runCycle(
   // maxCycle check
   if (!state.ended && state.cycle >= content.instance.maxCycle) {
     state.ended = true;
-    // No specific ending for maxCycle — endingId stays null (game ends without a named ending)
+    // Use defaultEnding if specified; otherwise endingId stays null (existing behaviour)
+    if (content.instance.defaultEnding) {
+      state.endingId = content.instance.defaultEnding;
+    }
   }
 
   state.cycle++;

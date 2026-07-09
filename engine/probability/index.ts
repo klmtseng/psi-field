@@ -18,6 +18,8 @@ export interface ProbabilityOptions {
   activeFlags: Set<string>;
   currentCycle: number;
   triggeredOnceOnly: Set<string>;
+  /** Current resource values for requiredResources check */
+  resources?: Record<string, number>;
 }
 
 /**
@@ -26,7 +28,7 @@ export interface ProbabilityOptions {
  * Returns a clamped integer 0–100 otherwise.
  */
 export function calcProbability(event: Event, opts: ProbabilityOptions): number {
-  const { activeFlags, currentCycle, triggeredOnceOnly } = opts;
+  const { activeFlags, currentCycle, triggeredOnceOnly, resources } = opts;
 
   // onceOnly already triggered
   if (event.onceOnly && triggeredOnceOnly.has(event.id)) return 0;
@@ -40,6 +42,16 @@ export function calcProbability(event: Event, opts: ProbabilityOptions): number 
   // requiredFlags: all must be active
   for (const f of event.requiredFlags) {
     if (!activeFlags.has(f)) return 0;
+  }
+
+  // requiredResources: any unsatisfied constraint → 0
+  if (event.requiredResources) {
+    const res = resources ?? {};
+    for (const [resId, constraint] of Object.entries(event.requiredResources)) {
+      const val = res[resId] ?? 0;
+      if (constraint.gte !== undefined && val < constraint.gte) return 0;
+      if (constraint.lte !== undefined && val > constraint.lte) return 0;
+    }
   }
 
   // forbiddenFlags: none may be active
