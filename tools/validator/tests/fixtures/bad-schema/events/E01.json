@@ -1,0 +1,14 @@
+{
+  "id": "E01",
+  "type": "invalid_type",
+  "baseProbability": 150,
+  "onceOnly": "not-a-boolean",
+  "tension": "ultra",
+  "requiredFlags": [],
+  "forbiddenFlags": [],
+  "probabilityModifiers": {},
+  "frame": "A frame.",
+  "stateModifiers": [],
+  "comboOverrides": [],
+  "choices": []
+}

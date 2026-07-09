@@ -1,0 +1,25 @@
+{
+  "id": "E01",
+  "type": "seed",
+  "baseProbability": 100,
+  "cycleRange": null,
+  "onceOnly": false,
+  "tension": "mid",
+  "requiredFlags": ["undefined_flag"],
+  "forbiddenFlags": [],
+  "probabilityModifiers": {},
+  "frame": "Frame.",
+  "stateModifiers": [],
+  "comboOverrides": [],
+  "choices": [
+    {
+      "id": "A",
+      "label": "Go",
+      "effects": {},
+      "plantsFlags": [],
+      "removesFlags": [],
+      "timers": [],
+      "consequence": { "base": "OK", "modifiers": {} }
+    }
+  ]
+}

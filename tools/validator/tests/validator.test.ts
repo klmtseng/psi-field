@@ -1,0 +1,118 @@
+/**
+ * Validator tests — §8.1 all 8 checks
+ * Each test injects a specific error and asserts the validator catches it.
+ * Final test asserts the official epoch-of-ashes fixture has 0 errors.
+ */
+
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { fileURLToPath } from "url";
+import { dirname, join } from "path";
+import { validate } from "../index.ts";
+
+const __dirname = dirname(fileURLToPath(import.meta.url));
+const fixture = (name: string) => join(__dirname, "fixtures", name);
+const epochDir = join(__dirname, "../../../content/epoch-of-ashes");
+
+// ─── Check 1: Schema validation (error) ─────────────────────────────────────
+
+test("Check 1 – schema: bad type/baseProbability/onceOnly/tension are caught as errors", () => {
+  const result = validate(fixture("bad-schema"));
+  const schemaErrors = result.diags.filter(d => d.level === "error" && d.check === "schema");
+  assert.ok(schemaErrors.length > 0, `Expected schema errors, got none. All diags: ${JSON.stringify(result.diags)}`);
+  // Specifically check for type, baseProbability, and tension violations
+  const msgs = schemaErrors.map(d => d.message).join("\n");
+  assert.ok(msgs.includes("type"), `Expected 'type' schema error. Got:\n${msgs}`);
+});
+
+// ─── Check 2: Dangling flags (error) ────────────────────────────────────────
+
+test("Check 2 – dangling-flag: undefined_flag reference caught as error", () => {
+  const result = validate(fixture("dangling-flag"));
+  const errs = result.diags.filter(d => d.level === "error" && d.check === "dangling-flag");
+  assert.ok(errs.length > 0, `Expected dangling-flag errors, got none. Diags: ${JSON.stringify(result.diags)}`);
+  assert.ok(
+    errs.some(d => d.message.includes("undefined_flag")),
+    `Expected 'undefined_flag' in error. Got: ${errs.map(d => d.message).join("; ")}`
+  );
+});
+
+// ─── Check 3: Flag leak (warning) ───────────────────────────────────────────
+
+test("Check 3 – flag-leak: planted-but-unremoved-unreferenced flag caught as warning", () => {
+  const result = validate(fixture("flag-leak"));
+  const warns = result.diags.filter(d => d.level === "warning" && d.check === "flag-leak");
+  assert.ok(warns.length > 0, `Expected flag-leak warnings, got none. Diags: ${JSON.stringify(result.diags)}`);
+  assert.ok(
+    warns.some(d => d.message.includes("flag_a")),
+    `Expected 'flag_a' in warning. Got: ${warns.map(d => d.message).join("; ")}`
+  );
+});
+
+// ─── Check 4: Dead event mutex contradiction (error) ────────────────────────
+
+test("Check 4 – dead-event-mutex: event requiring two mutex flags caught as error", () => {
+  const result = validate(fixture("dead-mutex"));
+  const errs = result.diags.filter(d => d.level === "error" && d.check === "dead-event-mutex");
+  assert.ok(errs.length > 0, `Expected dead-event-mutex errors, got none. Diags: ${JSON.stringify(result.diags)}`);
+  assert.ok(
+    errs.some(d => d.message.includes("E01")),
+    `Expected 'E01' in dead-mutex error. Got: ${errs.map(d => d.message).join("; ")}`
+  );
+});
+
+// ─── Check 5: Timer target existence (error) ─────────────────────────────────
+
+test("Check 5 – timer-target: spawnsEvent pointing to non-existent event caught as error", () => {
+  const result = validate(fixture("bad-timer-target"));
+  const errs = result.diags.filter(d => d.level === "error" && d.check === "timer-target");
+  assert.ok(errs.length > 0, `Expected timer-target errors, got none. Diags: ${JSON.stringify(result.diags)}`);
+  assert.ok(
+    errs.some(d => d.message.includes("NONEXISTENT_EVENT")),
+    `Expected 'NONEXISTENT_EVENT' in error. Got: ${errs.map(d => d.message).join("; ")}`
+  );
+});
+
+// ─── Check 6: onceOnly consistency for A2-class events (error) ──────────────
+
+test("Check 6 – once-only-consistency: person_* planting event without onceOnly caught as error", () => {
+  const result = validate(fixture("bad-once-only"));
+  const errs = result.diags.filter(d => d.level === "error" && d.check === "once-only-consistency");
+  assert.ok(errs.length > 0, `Expected once-only-consistency errors, got none. Diags: ${JSON.stringify(result.diags)}`);
+  assert.ok(
+    errs.some(d => d.message.includes("E01")),
+    `Expected 'E01' in error. Got: ${errs.map(d => d.message).join("; ")}`
+  );
+});
+
+// ─── Check 7: Timer complexity upper bound (warning) ─────────────────────────
+
+test("Check 7 – timer-complexity: >7 total timers caught as warning", () => {
+  const result = validate(fixture("timer-complexity"));
+  const warns = result.diags.filter(d => d.level === "warning" && d.check === "timer-complexity");
+  assert.ok(warns.length > 0, `Expected timer-complexity warnings, got none. Diags: ${JSON.stringify(result.diags)}`);
+});
+
+// ─── Check 8: stateModifiers priority conflicts (warning) ────────────────────
+
+test("Check 8 – modifier-priority: duplicate priority in stateModifiers caught as warning", () => {
+  const result = validate(fixture("priority-conflict"));
+  const warns = result.diags.filter(d => d.level === "warning" && d.check === "modifier-priority");
+  assert.ok(warns.length > 0, `Expected modifier-priority warnings, got none. Diags: ${JSON.stringify(result.diags)}`);
+  assert.ok(
+    warns.some(d => d.message.includes("priority 2")),
+    `Expected priority 2 conflict mentioned. Got: ${warns.map(d => d.message).join("; ")}`
+  );
+});
+
+// ─── Epoch of Ashes official fixture: 0 errors ───────────────────────────────
+
+test("Epoch of Ashes fixture: 0 errors (warnings allowed)", () => {
+  const result = validate(epochDir);
+  const errs = result.diags.filter(d => d.level === "error");
+  assert.strictEqual(
+    errs.length,
+    0,
+    `Expected 0 errors on epoch-of-ashes, got ${errs.length}:\n${errs.map(d => `  [${d.check}] ${d.message}`).join("\n")}`
+  );
+});

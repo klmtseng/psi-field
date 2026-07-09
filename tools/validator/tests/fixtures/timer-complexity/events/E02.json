@@ -1,0 +1,25 @@
+{
+  "id": "E02",
+  "type": "reactive",
+  "baseProbability": 5,
+  "cycleRange": null,
+  "onceOnly": false,
+  "tension": "low",
+  "requiredFlags": [],
+  "forbiddenFlags": [],
+  "probabilityModifiers": {},
+  "frame": "Target event for timer.",
+  "stateModifiers": [],
+  "comboOverrides": [],
+  "choices": [
+    {
+      "id": "A",
+      "label": "OK",
+      "effects": {},
+      "plantsFlags": [],
+      "removesFlags": [],
+      "timers": [],
+      "consequence": { "base": "Done.", "modifiers": {} }
+    }
+  ]
+}

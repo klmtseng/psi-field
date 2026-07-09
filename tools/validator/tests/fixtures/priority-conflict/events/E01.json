@@ -1,0 +1,28 @@
+{
+  "id": "E01",
+  "type": "reactive",
+  "baseProbability": 10,
+  "cycleRange": null,
+  "onceOnly": false,
+  "tension": "mid",
+  "requiredFlags": [],
+  "forbiddenFlags": [],
+  "probabilityModifiers": {"flag_a": 10, "flag_b": 5},
+  "frame": "An event with two stateModifiers sharing the same priority.",
+  "stateModifiers": [
+    {"flag": "flag_a", "priority": 2, "text": "Modifier for flag_a."},
+    {"flag": "flag_b", "priority": 2, "text": "Modifier for flag_b — same priority as flag_a, conflict!"}
+  ],
+  "comboOverrides": [],
+  "choices": [
+    {
+      "id": "A",
+      "label": "Choose",
+      "effects": {},
+      "plantsFlags": [],
+      "removesFlags": [],
+      "timers": [],
+      "consequence": { "base": "OK.", "modifiers": {} }
+    }
+  ]
+}

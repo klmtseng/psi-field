@@ -1,0 +1,25 @@
+{
+  "id": "E01",
+  "type": "compound",
+  "baseProbability": 0,
+  "cycleRange": null,
+  "onceOnly": false,
+  "tension": "high",
+  "requiredFlags": ["flag_b", "flag_c"],
+  "forbiddenFlags": [],
+  "probabilityModifiers": {},
+  "frame": "Requires both flag_b and flag_c which are mutex — impossible.",
+  "stateModifiers": [],
+  "comboOverrides": [],
+  "choices": [
+    {
+      "id": "A",
+      "label": "Unreachable",
+      "effects": {},
+      "plantsFlags": [],
+      "removesFlags": [],
+      "timers": [],
+      "consequence": { "base": "Never happens.", "modifiers": {} }
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "id": "E01",
+  "type": "seed",
+  "baseProbability": 100,
+  "cycleRange": null,
+  "onceOnly": false,
+  "tension": "mid",
+  "requiredFlags": [],
+  "forbiddenFlags": [],
+  "probabilityModifiers": {},
+  "frame": "Timer points to non-existent event.",
+  "stateModifiers": [],
+  "comboOverrides": [],
+  "choices": [
+    {
+      "id": "A",
+      "label": "Set timer",
+      "effects": {},
+      "plantsFlags": ["flag_a"],
+      "removesFlags": [],
+      "timers": [
+        {
+          "id": "t-bad",
+          "flag": "flag_a",
+          "delayCycles": 2,
+          "spawnsEvent": "NONEXISTENT_EVENT",
+          "cancelledByFlags": []
+        }
+      ],
+      "consequence": { "base": "Timer set to nowhere.", "modifiers": {} }
+    }
+  ]
+}

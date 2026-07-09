@@ -1,0 +1,25 @@
+{
+  "id": "E01",
+  "type": "reactive",
+  "baseProbability": 10,
+  "cycleRange": null,
+  "onceOnly": false,
+  "tension": "high",
+  "requiredFlags": [],
+  "forbiddenFlags": [],
+  "probabilityModifiers": {},
+  "frame": "An encounter event that plants person_met but is NOT onceOnly — A2-class violation.",
+  "stateModifiers": [],
+  "comboOverrides": [],
+  "choices": [
+    {
+      "id": "A",
+      "label": "Meet the person",
+      "effects": {},
+      "plantsFlags": ["person_met"],
+      "removesFlags": [],
+      "timers": [],
+      "consequence": { "base": "You see them again (and again, and again...).", "modifiers": {} }
+    }
+  ]
+}

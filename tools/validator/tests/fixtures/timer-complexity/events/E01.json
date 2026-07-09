@@ -1,0 +1,34 @@
+{
+  "id": "E01",
+  "type": "seed",
+  "baseProbability": 100,
+  "cycleRange": null,
+  "onceOnly": false,
+  "tension": "mid",
+  "requiredFlags": [],
+  "forbiddenFlags": [],
+  "probabilityModifiers": {},
+  "frame": "An event that spawns way too many timers.",
+  "stateModifiers": [],
+  "comboOverrides": [],
+  "choices": [
+    {
+      "id": "A",
+      "label": "Flood timers",
+      "effects": {},
+      "plantsFlags": ["flag_a"],
+      "removesFlags": [],
+      "timers": [
+        {"id":"t1","flag":"flag_a","delayCycles":2,"spawnsEvent":"E02","cancelledByFlags":[]},
+        {"id":"t2","flag":"flag_a","delayCycles":2,"spawnsEvent":"E02","cancelledByFlags":[]},
+        {"id":"t3","flag":"flag_a","delayCycles":2,"spawnsEvent":"E02","cancelledByFlags":[]},
+        {"id":"t4","flag":"flag_a","delayCycles":2,"spawnsEvent":"E02","cancelledByFlags":[]},
+        {"id":"t5","flag":"flag_a","delayCycles":2,"spawnsEvent":"E02","cancelledByFlags":[]},
+        {"id":"t6","flag":"flag_a","delayCycles":2,"spawnsEvent":"E02","cancelledByFlags":[]},
+        {"id":"t7","flag":"flag_a","delayCycles":2,"spawnsEvent":"E02","cancelledByFlags":[]},
+        {"id":"t8","flag":"flag_a","delayCycles":2,"spawnsEvent":"E02","cancelledByFlags":[]}
+      ],
+      "consequence": { "base": "Too many timers set.", "modifiers": {} }
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "name": "psi-field",
+  "version": "0.1.0",
+  "description": "Ψ-Field game engine and content system",
+  "type": "module",
+  "scripts": {
+    "validate": "node --import tsx/esm tools/validator/index.ts",
+    "test": "node --import tsx/esm --test tools/validator/tests/validator.test.ts",
+    "build": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.0",
+    "tsx": "^4.7.0",
+    "ajv": "^8.12.0"
+  }
+}

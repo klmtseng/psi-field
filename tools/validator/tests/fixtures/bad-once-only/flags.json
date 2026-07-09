@@ -1,0 +1,6 @@
+[
+  {"id":"flag_a","name":"Flag A","group":"test","mutex":[]},
+  {"id":"flag_b","name":"Flag B","group":"test","mutex":["flag_c"]},
+  {"id":"flag_c","name":"Flag C","group":"test","mutex":["flag_b"]},
+  {"id":"person_met","name":"Person Met","group":"node","mutex":[]}
+]
