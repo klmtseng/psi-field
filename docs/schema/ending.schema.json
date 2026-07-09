@@ -1,0 +1,55 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "psi-field/ending",
+  "title": "Ending",
+  "description": "A game ending definition per §7.5",
+  "type": "object",
+  "required": ["id", "name", "condition", "tone", "text"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Unique identifier"
+    },
+    "name": {
+      "type": "string",
+      "description": "Ending display name"
+    },
+    "condition": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "flags": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "All required flag ids"
+        },
+        "resources": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "gte": { "type": "integer" },
+              "lte": { "type": "integer" }
+            }
+          },
+          "description": "Resource threshold conditions"
+        },
+        "resourceCollapse": {
+          "type": "string",
+          "description": "Resource id whose zero/max consequence triggers this ending"
+        }
+      },
+      "description": "Ending trigger condition"
+    },
+    "tone": {
+      "type": "string",
+      "description": "Emotional tone (e.g. open, tragic, hopeful)"
+    },
+    "text": {
+      "type": "string",
+      "description": "Ending narrative text"
+    }
+  }
+}

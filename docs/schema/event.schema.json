@@ -1,0 +1,145 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "psi-field/event",
+  "title": "Event",
+  "description": "A game event per §7.3",
+  "type": "object",
+  "required": [
+    "id", "type", "baseProbability", "onceOnly", "tension",
+    "requiredFlags", "forbiddenFlags", "probabilityModifiers",
+    "frame", "stateModifiers", "comboOverrides", "choices"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Unique event identifier"
+    },
+    "type": {
+      "type": "string",
+      "enum": ["seed", "reactive", "compound"],
+      "description": "Event type per §6.3"
+    },
+    "baseProbability": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100,
+      "description": "Base probability (seed=100, compound=0)"
+    },
+    "cycleRange": {
+      "type": ["array", "null"],
+      "items": { "type": "integer" },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "Optional [minCycle, maxCycle] range"
+    },
+    "onceOnly": {
+      "type": "boolean",
+      "description": "If true, removed from pool after trigger"
+    },
+    "tension": {
+      "type": "string",
+      "enum": ["high", "mid", "low", "rest"],
+      "description": "Tension level per §6.7"
+    },
+    "requiredFlags": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "All must be active to unlock event (compound core)"
+    },
+    "forbiddenFlags": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Any active excludes this event"
+    },
+    "probabilityModifiers": {
+      "type": "object",
+      "additionalProperties": { "type": "integer" },
+      "description": "{ flagId: delta } probability adjustments from active flags"
+    },
+    "frame": {
+      "type": "string",
+      "description": "Fixed context description (Layer 1)"
+    },
+    "stateModifiers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["flag", "priority", "text"],
+        "additionalProperties": false,
+        "properties": {
+          "flag": { "type": "string" },
+          "priority": { "type": "integer", "minimum": 1 },
+          "text": { "type": "string" }
+        }
+      },
+      "description": "State modifier segments (Layer 2)"
+    },
+    "comboOverrides": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["flags", "text"],
+        "additionalProperties": false,
+        "properties": {
+          "flags": { "type": "array", "items": { "type": "string" }, "minItems": 2 },
+          "text": { "type": "string" }
+        }
+      },
+      "description": "Combo templates overriding individual stateModifiers (Layer 2)"
+    },
+    "choices": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "label", "effects", "plantsFlags", "removesFlags", "timers", "consequence"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string" },
+          "label": { "type": "string" },
+          "effects": {
+            "type": "object",
+            "additionalProperties": { "type": "integer" },
+            "description": "{ resourceId: delta }"
+          },
+          "plantsFlags": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "removesFlags": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "timers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "flag", "delayCycles", "spawnsEvent", "cancelledByFlags"],
+              "additionalProperties": false,
+              "properties": {
+                "id": { "type": "string" },
+                "flag": { "type": "string" },
+                "delayCycles": { "type": "integer", "minimum": 1, "maximum": 4 },
+                "spawnsEvent": { "type": "string" },
+                "cancelledByFlags": { "type": "array", "items": { "type": "string" } }
+              }
+            }
+          },
+          "consequence": {
+            "type": "object",
+            "required": ["base", "modifiers"],
+            "additionalProperties": false,
+            "properties": {
+              "base": { "type": "string" },
+              "modifiers": {
+                "type": "object",
+                "additionalProperties": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

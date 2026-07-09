@@ -1,0 +1,33 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "psi-field/flag",
+  "title": "Flag",
+  "description": "A game state flag per §7.1",
+  "type": "object",
+  "required": ["id", "name", "group", "mutex"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$",
+      "description": "Unique identifier (snake_case)"
+    },
+    "name": {
+      "type": "string",
+      "description": "Human-readable name"
+    },
+    "group": {
+      "type": "string",
+      "description": "Mutex group name"
+    },
+    "mutex": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "List of mutually exclusive flag ids (empty = none)"
+    },
+    "description": {
+      "type": "string",
+      "description": "Optional description"
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "psi-field/character",
+  "title": "Character",
+  "description": "Optional character definition per §7.4",
+  "type": "object",
+  "required": ["id", "name", "reactions", "memoryRules"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Unique identifier"
+    },
+    "name": {
+      "type": "string",
+      "description": "Character name"
+    },
+    "reactions": {
+      "type": "object",
+      "description": "Reaction templates keyed by state (default, high_trust, low_trust, flag:<id>)",
+      "additionalProperties": { "type": "string" }
+    },
+    "memoryRules": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "coldAfterRefusal": {
+          "type": "boolean",
+          "description": "Become cold after player refusal"
+        },
+        "warmAfterSupport": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Consecutive support count before becoming warm"
+        }
+      }
+    }
+  }
+}

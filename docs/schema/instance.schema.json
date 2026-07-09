@@ -1,0 +1,51 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "psi-field/instance",
+  "title": "Instance",
+  "description": "A game instance definition per §7.2",
+  "type": "object",
+  "required": ["id", "name", "maxCycle", "resources"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Unique identifier"
+    },
+    "name": {
+      "type": "string",
+      "description": "Display name"
+    },
+    "maxCycle": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Maximum number of game cycles"
+    },
+    "resources": {
+      "type": "object",
+      "description": "Resource definitions (key = resource id)",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["name", "initial", "zeroConsequence"],
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Resource display name"
+          },
+          "initial": {
+            "type": "integer",
+            "description": "Initial value"
+          },
+          "zeroConsequence": {
+            "type": ["string", "null"],
+            "description": "Ending id triggered when resource reaches 0 (format: 'ending:<id>') or null"
+          },
+          "maxConsequence": {
+            "type": ["string", "null"],
+            "description": "Ending id triggered when resource reaches max (format: 'ending:<id>') or null"
+          }
+        }
+      }
+    }
+  }
+}
