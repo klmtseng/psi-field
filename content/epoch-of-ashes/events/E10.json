@@ -7,7 +7,7 @@
   "tension": "high",
   "requiredFlags": ["central_doubt", "pirate_emboldened"],
   "forbiddenFlags": [],
-  "probabilityModifiers": {},
+  "probabilityModifiers": { "central_doubt": 50, "pirate_emboldened": 50 },
   "frame": "撤離艦「曙光號」在外圍軌道啟動了引擎。不是演習。艦長的聲明說：他要帶走任何願意離開的人。中央的回應是沉默。",
   "stateModifiers": [
     {

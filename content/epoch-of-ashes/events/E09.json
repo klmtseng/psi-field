@@ -7,7 +7,7 @@
   "tension": "high",
   "requiredFlags": ["under_armed", "trade_debt"],
   "forbiddenFlags": [],
-  "probabilityModifiers": {},
+  "probabilityModifiers": { "under_armed": 50, "trade_debt": 50 },
   "frame": "地層十二區爆發了。武裝民眾佔領了三個糧食配給站和一個通訊樞紐。他們的要求清單已經送到你的桌上。",
   "stateModifiers": [
     {

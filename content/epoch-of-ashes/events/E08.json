@@ -7,7 +7,7 @@
   "tension": "high",
   "requiredFlags": ["iron_expand", "council_scrutiny"],
   "forbiddenFlags": [],
-  "probabilityModifiers": {},
+  "probabilityModifiers": { "iron_expand": 50, "council_scrutiny": 50 },
   "frame": "情報局截獲一份加密通訊——鐵衛指揮官、貿易協會代表、議會反對派領袖，三方正在秘密協調。議題：你的去留。",
   "stateModifiers": [
     {
