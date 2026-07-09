@@ -1,0 +1,25 @@
+{
+  "id": "E01",
+  "type": "compound",
+  "baseProbability": 0,
+  "cycleRange": null,
+  "onceOnly": false,
+  "tension": "high",
+  "requiredFlags": ["flag_x", "flag_y"],
+  "forbiddenFlags": [],
+  "probabilityModifiers": {},
+  "frame": "Requires flag_x and flag_y. Only flag_x declares mutex:[flag_y] (unidirectional) — validator must treat as bidirectional and flag this as dead event.",
+  "stateModifiers": [],
+  "comboOverrides": [],
+  "choices": [
+    {
+      "id": "A",
+      "label": "Unreachable",
+      "effects": {},
+      "plantsFlags": [],
+      "removesFlags": [],
+      "timers": [],
+      "consequence": { "base": "Never happens.", "modifiers": {} }
+    }
+  ]
+}

@@ -61,6 +61,23 @@ test("Check 4 – dead-event-mutex: event requiring two mutex flags caught as er
   );
 });
 
+// ─── Check 4b: Dead event mutex — unidirectional declaration (error) ────────
+// §6.2: mutex is bidirectional by inference even if only A.mutex lists B (not B.mutex lists A)
+
+test("Check 4b – dead-event-mutex: unidirectional mutex (A.mutex=[B], B.mutex=[]) treated as bidirectional — dead event caught", () => {
+  const result = validate(fixture("dead-mutex-unidirectional"));
+  const errs = result.diags.filter(d => d.level === "error" && d.check === "dead-event-mutex");
+  assert.ok(errs.length > 0, `Expected dead-event-mutex errors, got none. Diags: ${JSON.stringify(result.diags)}`);
+  assert.ok(
+    errs.some(d => d.message.includes("E01")),
+    `Expected 'E01' in dead-mutex error. Got: ${errs.map(d => d.message).join("; ")}`
+  );
+  assert.ok(
+    errs.some(d => d.message.includes("flag_x") && d.message.includes("flag_y")),
+    `Expected both flag_x and flag_y in error. Got: ${errs.map(d => d.message).join("; ")}`
+  );
+});
+
 // ─── Check 5: Timer target existence (error) ─────────────────────────────────
 
 test("Check 5 – timer-target: spawnsEvent pointing to non-existent event caught as error", () => {

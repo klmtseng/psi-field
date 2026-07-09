@@ -1,0 +1,4 @@
+[
+  {"id":"flag_x","name":"Flag X","group":"test","mutex":["flag_y"]},
+  {"id":"flag_y","name":"Flag Y","group":"test","mutex":[]}
+]
