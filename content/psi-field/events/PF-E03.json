@@ -26,7 +26,7 @@
     {
       "id": "A",
       "label": "仔細記錄每一個角度與形態特徵",
-      "effects": { "insight": 20, "resonance": 10, "strain": 5 },
+      "effects": { "insight": 20, "resonance": 10, "strain": 3, "reality": 5 },
       "plantsFlags": [],
       "removesFlags": [],
       "timers": [],

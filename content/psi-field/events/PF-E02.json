@@ -15,7 +15,7 @@
     {
       "id": "A",
       "label": "保持距離，冷靜觀察，試著記住細節",
-      "effects": { "resonance": 10, "insight": 10, "strain": 8 },
+      "effects": { "resonance": 10, "insight": 10, "strain": 5 },
       "plantsFlags": ["systematic_records"],
       "removesFlags": ["obsession"],
       "timers": [],

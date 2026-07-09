@@ -43,7 +43,7 @@
     {
       "id": "B",
       "label": "找一個地方坐下，試著重建那四十分鐘",
-      "effects": { "strain": 12, "insight": 15, "reality": -15 },
+      "effects": { "strain": 8, "insight": 15, "reality": -15 },
       "plantsFlags": [],
       "removesFlags": [],
       "timers": [],

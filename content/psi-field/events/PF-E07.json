@@ -26,7 +26,7 @@
     {
       "id": "A",
       "label": "建立矛盾地圖，試圖找出穩定的核心",
-      "effects": { "insight": 20, "strain": 6, "reality": -5 },
+      "effects": { "insight": 20, "strain": 3, "reality": -5 },
       "plantsFlags": [],
       "removesFlags": [],
       "timers": [],
@@ -39,7 +39,7 @@
       "id": "B",
       "label": "放棄建立時間線，承認不連續性是本質",
       "effects": { "reality": 10, "strain": 5, "resonance": -5 },
-      "plantsFlags": [],
+      "plantsFlags": ["stopped_observing"],
       "removesFlags": [],
       "timers": [],
       "consequence": {
