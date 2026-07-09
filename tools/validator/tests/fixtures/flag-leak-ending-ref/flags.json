@@ -1,0 +1,4 @@
+[
+  {"id":"flag_planted_in_ending","name":"Ending Flag","group":"test","mutex":[]},
+  {"id":"flag_truly_orphan","name":"Truly Orphan Flag","group":"test","mutex":[]}
+]

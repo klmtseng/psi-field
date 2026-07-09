@@ -158,6 +158,25 @@ test("Check 2d – default-ending: instance.defaultEnding referencing undefined 
   );
 });
 
+// ─── Check 3b: flag-leak — ending-referenced flag is NOT reported as orphan ──────
+// §8.1 Check 3: a flag planted but only referenced by an ending condition.flags
+// should NOT be a leak (the ending IS consuming it). A truly unreferenced flag should.
+
+test("Check 3b – flag-leak: flag referenced only by ending condition.flags is not reported; truly orphan is", () => {
+  const result = validate(fixture("flag-leak-ending-ref"));
+  const leaks = result.diags.filter(d => d.level === "warning" && d.check === "flag-leak");
+  // flag_planted_in_ending: planted in event, referenced in endings.condition.flags — NOT a leak
+  assert.ok(
+    !leaks.some(d => d.message.includes("flag_planted_in_ending")),
+    `flag_planted_in_ending is referenced by ending condition — should NOT be reported. Got: ${leaks.map(d => d.message).join("; ")}`
+  );
+  // flag_truly_orphan: planted in event, referenced nowhere — IS a leak
+  assert.ok(
+    leaks.some(d => d.message.includes("flag_truly_orphan")),
+    `flag_truly_orphan is a true orphan — should be reported. Got: ${leaks.map(d => d.message).join("; ")}`
+  );
+});
+
 // ─── Epoch of Ashes official fixture: 0 errors ───────────────────────────────
 
 test("Epoch of Ashes fixture: 0 errors (warnings allowed)", () => {

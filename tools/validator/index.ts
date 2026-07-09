@@ -344,7 +344,7 @@ function checkDefaultEnding(instance: Instance, endings: Ending[]): Diag[] {
 
 // ─── Check 3: Flag leak (warning) ───────────────────────────────────────────
 
-function checkFlagLeak(flags: Flag[], events: Event[]): Diag[] {
+function checkFlagLeak(flags: Flag[], events: Event[], endings: Ending[]): Diag[] {
   const diags: Diag[] = [];
   const planted = new Set<string>();
   const removed = new Set<string>();
@@ -366,12 +366,18 @@ function checkFlagLeak(flags: Flag[], events: Event[]): Diag[] {
     }
   }
 
+  // Also count ending condition flags and forbiddenFlags as references
+  for (const en of endings) {
+    for (const f of (en.condition.flags ?? [])) referenced.add(f);
+    for (const f of (en.condition.forbiddenFlags ?? [])) referenced.add(f);
+  }
+
   for (const flag of flags) {
     if (planted.has(flag.id) && !removed.has(flag.id) && !referenced.has(flag.id)) {
       diags.push({
         level: "warning",
         check: "flag-leak",
-        message: `Flag '${flag.id}' is planted but never removed and never referenced by any event — potential orphan`,
+        message: `Flag '${flag.id}' is planted but never removed and never referenced by any event or ending — potential orphan`,
       });
     }
   }
@@ -549,7 +555,7 @@ function validate(instanceDir: string): { diags: Diag[]; errorCount: number; war
   diags.push(...checkDanglingFlags(flags, events, endings));
   diags.push(...checkRequiredResources(instance, events));
   diags.push(...checkDefaultEnding(instance, endings));
-  diags.push(...checkFlagLeak(flags, events));
+  diags.push(...checkFlagLeak(flags, events, endings));
   diags.push(...checkDeadEventMutex(flags, events));
   diags.push(...checkTimerTargets(events));
   diags.push(...checkOnceOnlyConsistency(events));

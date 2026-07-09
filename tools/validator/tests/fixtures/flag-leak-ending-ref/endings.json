@@ -1,0 +1,9 @@
+[
+  {
+    "id": "good_end",
+    "name": "Good End",
+    "condition": { "flags": ["flag_planted_in_ending"] },
+    "tone": "open",
+    "text": "You did it."
+  }
+]

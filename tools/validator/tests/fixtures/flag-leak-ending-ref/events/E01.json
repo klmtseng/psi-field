@@ -1,0 +1,25 @@
+{
+  "id": "E01",
+  "type": "seed",
+  "baseProbability": 100,
+  "cycleRange": null,
+  "onceOnly": false,
+  "tension": "mid",
+  "requiredFlags": [],
+  "forbiddenFlags": [],
+  "probabilityModifiers": {},
+  "frame": "Frame.",
+  "stateModifiers": [],
+  "comboOverrides": [],
+  "choices": [
+    {
+      "id": "A",
+      "label": "Plant both flags",
+      "effects": {},
+      "plantsFlags": ["flag_planted_in_ending", "flag_truly_orphan"],
+      "removesFlags": [],
+      "timers": [],
+      "consequence": { "base": "Done.", "modifiers": {} }
+    }
+  ]
+}

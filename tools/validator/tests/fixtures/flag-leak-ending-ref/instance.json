@@ -1,0 +1,6 @@
+{
+  "id": "flag-leak-ending-ref",
+  "name": "Flag Leak Ending Ref Fixture",
+  "maxCycle": 5,
+  "resources": { "health": { "name": "Health", "initial": 50, "zeroConsequence": null } }
+}
