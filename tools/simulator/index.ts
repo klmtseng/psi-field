@@ -263,7 +263,7 @@ export function generateReport(stats: SimulationStats, content: Content): string
     const name = ev ? ev.frame.substring(0, 30).replace(/\n/g, " ") + "…" : evId;
     const type = ev?.type ?? "?";
     const status = rate === 0 ? "**DEAD** ⚠" : rate < 5 ? "rare" : "ok";
-    lines.push(`| ${evId} | ${type} | ${rate.toFixed(1)}% | ${status} |`);
+    lines.push(`| ${evId} | ${name} | ${type} | ${rate.toFixed(1)}% | ${status} |`);
   }
   lines.push(``);
 
