@@ -90,6 +90,18 @@ function applyEffects(
   }
 }
 
+/**
+ * Clamp all resources to [0, 100] after collapse conditions have been checked.
+ * Called after checkResourceCollapse so that ≤0/≥100 boundary semantics are
+ * evaluated on raw values before clamping.
+ */
+function clampResources(resources: Record<string, number>): void {
+  for (const k of Object.keys(resources)) {
+    if (resources[k] < 0) resources[k] = 0;
+    if (resources[k] > 100) resources[k] = 100;
+  }
+}
+
 // ── Initial game state ───────────────────────────────────────────────────────
 export function makeInitialState(content: Content): GameState {
   const resources: Record<string, number> = {};
@@ -247,8 +259,16 @@ export function runCycle(
   }
 
   if (candidates.length === 0) {
-    // No valid events — advance cycle and continue
-    state.cycle++;
+    // No valid events this cycle — advance cycle and check for maxCycle end.
+    if (state.cycle >= content.instance.maxCycle) {
+      state.ended = true;
+      if (content.instance.defaultEnding) {
+        state.endingId = content.instance.defaultEnding;
+      }
+      // Do not advance cycle: state.cycle reflects the last cycle attempted.
+    } else {
+      state.cycle++;
+    }
     return null;
   }
 
@@ -264,12 +284,15 @@ export function runCycle(
   // Resource effects
   applyEffects(state.resources, choice.effects);
 
-  // Resource collapse check (immediate)
+  // Resource collapse check (immediate — uses raw post-effect values)
   const collapseEndingId = checkResourceCollapse(content, state.resources);
   if (collapseEndingId) {
     state.ended = true;
     state.endingId = collapseEndingId;
   }
+
+  // Clamp resources to [0, 100] after collapse detection (§7.2 schema invariant)
+  clampResources(state.resources);
 
   // Flag mutations
   flagMgr.applyChoiceFlags(choice.plantsFlags, choice.removesFlags);
@@ -352,7 +375,12 @@ export function runCycle(
     }
   }
 
-  state.cycle++;
+  // Only advance cycle counter if the game is still running.
+  // This ensures state.cycle == the actual cycle number of the last event played
+  // (no off-by-one overshoot when the game ends on this cycle).
+  if (!state.ended) {
+    state.cycle++;
+  }
 
   return {
     selectedEvent,

@@ -53,6 +53,8 @@
 | `resources[key].zeroConsequence` | string\|null | ✓ | 降至 0 時觸發的結局 id（格式：`"ending:<id>"`）或 null |
 | `resources[key].maxConsequence` | string\|null | — | 升至上限時觸發的結局 id **[推斷]**；§7.2 範例有 `maxConsequence`，可選 |
 
+> **資源值域 [0, 100]，引擎強制**：`applyEffects` 後先執行崩潰條件判定（`checkResourceCollapse`），再 clamp 所有資源至 [0, 100]。崩潰條件使用 clamp 前的原始值（`≤0` / `≥100`）；clamp 後後續 cycle 不會累積超界值。
+
 ---
 
 ## Event
@@ -158,6 +160,8 @@
 | `forbiddenFlags` | string[] | — | 任一列出旗標活躍則該結局不成立（engine checkEndings 支援）；引用旗標必須已定義（validator error） |
 
 > **防誤讀注記（resourceCollapse）**：崩潰結局的實際觸發源是 `instance.resources` 中對應資源的 `zeroConsequence`（或 `maxConsequence`）指向的 ending id；`ending.condition.resourceCollapse` 欄位僅供分類統計與 simulator 辨識用，**不是**引擎觸發崩潰的判斷依據。若兩者 id 不一致，以 `zeroConsequence`/`maxConsequence` 的指向為準。
+
+> **結局判定順序**：同 cycle 多結局滿足時，依 `endings.json` 陣列序取**第一個**符合條件者。資源崩潰結局（`resourceCollapse`）由 `checkResourceCollapse` 獨立提前觸發，優先於旗標結局（flag-based endings）；旗標結局中，`confirmation` 應排在 `quiet_life` 之前（`endings.json` 已按此序）。
 
 ---
 

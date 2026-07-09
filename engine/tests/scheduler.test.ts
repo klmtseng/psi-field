@@ -476,3 +476,145 @@ test("scheduler: no defaultEnding → endingId remains null at maxCycle", () => 
   assert.strictEqual(state.ended, true, "game should end at maxCycle");
   assert.strictEqual(state.endingId, null, "endingId should remain null when no defaultEnding");
 });
+
+// ── Resource clamp [0, 100] (VA Fix 3) ──────────────────────────────────────
+
+test("scheduler: negative overflow clamped to 0 (resource cannot go below 0)", () => {
+  const content = makeContent({
+    events: [
+      makeEvent({
+        choices: [makeChoice({ effects: { treasury: -9999 } })],
+      }),
+    ],
+  });
+  // treasury starts at 60; -9999 would give -9939 unclamped
+  const state = makeInitialState(content);
+  runCycle(content, state, alwaysA, makeRNG(1));
+  // treasury should have triggered bankruptcy (≤0) then be clamped to 0
+  assert.strictEqual(state.resources.treasury, 0, "treasury should be clamped to 0 after negative overflow");
+  assert.ok(state.ended, "game should end via bankruptcy");
+  assert.strictEqual(state.endingId, "bankruptcy");
+});
+
+test("scheduler: positive overflow clamped to 100 (resource cannot exceed 100)", () => {
+  const content: Content = {
+    instance: {
+      id: "test",
+      name: "Test",
+      maxCycle: 20,
+      resources: {
+        stamina: { name: "Stamina", initial: 80, zeroConsequence: null },
+      },
+    },
+    flags: [],
+    events: [
+      makeEvent({
+        choices: [makeChoice({ effects: { stamina: 9999 } })],
+      }),
+    ],
+    endings: [],
+  };
+  const state = makeInitialState(content);
+  runCycle(content, state, alwaysA, makeRNG(1));
+  assert.strictEqual(state.resources.stamina, 100, "stamina should be clamped to 100 after positive overflow");
+  assert.ok(!state.ended, "game should not end (no maxConsequence defined)");
+});
+
+test("scheduler: collapse detected on exact boundary (≤0) before clamp", () => {
+  // treasury starts at 60; effect -60 → exactly 0 → should trigger bankruptcy
+  const content = makeContent({
+    events: [
+      makeEvent({
+        choices: [makeChoice({ effects: { treasury: -60 } })],
+      }),
+    ],
+  });
+  const state = makeInitialState(content);
+  runCycle(content, state, alwaysA, makeRNG(1));
+  assert.ok(state.ended, "game should end at exactly 0");
+  assert.strictEqual(state.endingId, "bankruptcy", "collapse ending triggered at exactly 0");
+  assert.strictEqual(state.resources.treasury, 0, "treasury clamped to 0 (already at boundary)");
+});
+
+test("scheduler: maxConsequence collapse at ≥100 then clamp to 100", () => {
+  const content: Content = {
+    instance: {
+      id: "test",
+      name: "Test",
+      maxCycle: 20,
+      resources: {
+        strain: { name: "Strain", initial: 90, zeroConsequence: null, maxConsequence: "ending:overload" },
+      },
+    },
+    flags: [],
+    events: [
+      makeEvent({
+        choices: [makeChoice({ effects: { strain: 20 } })],
+      }),
+    ],
+    endings: [
+      { id: "overload", name: "Overload", condition: { resourceCollapse: "strain" }, tone: "tragic", text: "Too much." },
+    ],
+  };
+  const state = makeInitialState(content);
+  // strain starts at 90, +20 → 110 (≥100) → should trigger overload
+  runCycle(content, state, alwaysA, makeRNG(1));
+  assert.ok(state.ended, "game should end when strain reaches 100+");
+  assert.strictEqual(state.endingId, "overload");
+  assert.strictEqual(state.resources.strain, 100, "strain clamped to 100 after triggering maxConsequence");
+});
+
+// ── Cycle off-by-one fix (VA Fix 4) ─────────────────────────────────────────
+
+test("scheduler: cycle does not increment after game ends (no off-by-one)", () => {
+  // maxCycle=3: game ends on cycle 3 via resource collapse; state.cycle should be 3, not 4.
+  // Use a resource that collapses on cycle 3 (initial=20, effect=-10 per cycle → 0 on cycle 3).
+  const content: Content = {
+    instance: {
+      id: "test",
+      name: "Test",
+      maxCycle: 10,
+      resources: {
+        treasury: { name: "Treasury", initial: 20, zeroConsequence: "ending:bankruptcy" },
+      },
+    },
+    flags: [],
+    events: [
+      makeEvent({
+        id: "E01",
+        type: "seed",
+        baseProbability: 100,
+        onceOnly: false,
+        choices: [makeChoice({ effects: { treasury: -10 } })],
+      }),
+    ],
+    endings: [
+      { id: "bankruptcy", name: "Bankruptcy", condition: { resourceCollapse: "treasury" }, tone: "tragic", text: "Broke." },
+    ],
+  };
+  const state = makeInitialState(content);
+  // cycle 1: treasury 20→10
+  runCycle(content, state, alwaysA, makeRNG(1));
+  assert.strictEqual(state.cycle, 2, "after cycle 1, state.cycle should be 2");
+  // cycle 2: treasury 10→0 → collapses, game ends
+  runCycle(content, state, alwaysA, makeRNG(1));
+  assert.ok(state.ended, "game should end after treasury hits 0");
+  assert.strictEqual(state.endingId, "bankruptcy");
+  // cycle should be 2 (the cycle collapse happened on), not 3
+  assert.strictEqual(state.cycle, 2, "cycle should stay at 2 (collapse cycle), not increment to 3");
+});
+
+test("scheduler: cycle off-by-one — resource collapse ending cycle equals actual cycle", () => {
+  // treasury starts at 60; -60 on cycle 1 → collapses; state.cycle should be 1
+  const content = makeContent({
+    events: [
+      makeEvent({
+        choices: [makeChoice({ effects: { treasury: -60 } })],
+      }),
+    ],
+  });
+  const state = makeInitialState(content);
+  runCycle(content, state, alwaysA, makeRNG(1));
+  assert.ok(state.ended);
+  assert.strictEqual(state.cycle, 1, "collapse cycle should be 1 (the cycle it happened on)");
+});
