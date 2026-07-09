@@ -1,0 +1,8 @@
+{
+  "id": "test-unreachable",
+  "name": "Test Unreachable Ending Fixture",
+  "maxCycle": 5,
+  "resources": {
+    "hp": { "name": "HP", "initial": 100, "zeroConsequence": null, "maxConsequence": null }
+  }
+}

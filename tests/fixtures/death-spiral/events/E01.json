@@ -1,0 +1,25 @@
+{
+  "id": "E01",
+  "type": "seed",
+  "baseProbability": 100,
+  "cycleRange": null,
+  "onceOnly": false,
+  "tension": "high",
+  "requiredFlags": [],
+  "forbiddenFlags": [],
+  "probabilityModifiers": {},
+  "frame": "You lose 5 HP.",
+  "stateModifiers": [],
+  "comboOverrides": [],
+  "choices": [
+    {
+      "id": "A",
+      "label": "Accept",
+      "effects": { "hp": -5 },
+      "plantsFlags": [],
+      "removesFlags": [],
+      "timers": [],
+      "consequence": { "base": "HP drops.", "modifiers": {} }
+    }
+  ]
+}

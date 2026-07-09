@@ -1,0 +1,8 @@
+{
+  "id": "test-death-spiral",
+  "name": "Test Death Spiral Fixture",
+  "maxCycle": 20,
+  "resources": {
+    "hp": { "name": "HP", "initial": 10, "zeroConsequence": "ending:dead", "maxConsequence": null }
+  }
+}

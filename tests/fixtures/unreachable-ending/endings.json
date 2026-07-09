@@ -1,0 +1,16 @@
+[
+  {
+    "id": "reachable",
+    "name": "Reachable",
+    "condition": { "flags": ["flag_a"] },
+    "tone": "hopeful",
+    "text": "You reached the reachable ending."
+  },
+  {
+    "id": "impossible",
+    "name": "Impossible",
+    "condition": { "flags": ["impossible_flag"] },
+    "tone": "tragic",
+    "text": "This ending can never be reached."
+  }
+]

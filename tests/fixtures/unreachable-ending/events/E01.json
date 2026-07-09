@@ -1,0 +1,25 @@
+{
+  "id": "E01",
+  "type": "seed",
+  "baseProbability": 100,
+  "cycleRange": null,
+  "onceOnly": false,
+  "tension": "mid",
+  "requiredFlags": [],
+  "forbiddenFlags": [],
+  "probabilityModifiers": {},
+  "frame": "An event happens.",
+  "stateModifiers": [],
+  "comboOverrides": [],
+  "choices": [
+    {
+      "id": "A",
+      "label": "Continue",
+      "effects": {},
+      "plantsFlags": ["flag_a"],
+      "removesFlags": [],
+      "timers": [],
+      "consequence": { "base": "flag_a planted.", "modifiers": {} }
+    }
+  ]
+}

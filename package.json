@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "validate": "node --import tsx/esm tools/validator/index.ts",
-    "test": "node --import tsx/esm --test tools/validator/tests/validator.test.ts engine/tests/flags.test.ts engine/tests/probability.test.ts engine/tests/assembly.test.ts engine/tests/scheduler.test.ts engine/tests/integration.test.ts",
+    "simulate": "node --import tsx/esm tools/simulator/index.ts",
+    "test": "node --import tsx/esm --test tools/validator/tests/validator.test.ts engine/tests/flags.test.ts engine/tests/probability.test.ts engine/tests/assembly.test.ts engine/tests/scheduler.test.ts engine/tests/integration.test.ts tools/simulator/tests/simulator.test.ts",
     "build": "tsc --noEmit"
   },
   "devDependencies": {

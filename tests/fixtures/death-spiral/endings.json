@@ -1,0 +1,9 @@
+[
+  {
+    "id": "dead",
+    "name": "Death",
+    "condition": { "resourceCollapse": "hp" },
+    "tone": "tragic",
+    "text": "You died."
+  }
+]
