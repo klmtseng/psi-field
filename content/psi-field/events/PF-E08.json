@@ -6,7 +6,7 @@
   "onceOnly": true,
   "tension": "high",
   "requiredFlags": ["systematic_records"],
-  "requiredResources": { "insight": { "gte": 45 } },
+  "requiredResources": { "insight": { "gte": 30 } },
   "forbiddenFlags": [],
   "probabilityModifiers": { "systematic_records": 50, "cube_witnessed": 20 },
   "frame": "你在觀測世界的某個建築外牆看見了一組數字。不是符號系統的文字，而是阿拉伯數字——就是你認識的那種。它們刻在一塊金屬板上，像是門牌或工程編號：六個數字，排成兩組。你的手開始微微顫抖，因為你認識其中四個。",
@@ -32,14 +32,14 @@
       "removesFlags": [],
       "timers": [],
       "consequence": {
-        "base": "你把六個數字逐一寫下。四個重合：24.98，121.54。兩個不同，一個大一，一個少三。這是部分重合——不足以確認，足以繼續追蹤。你在紀錄本裡圈起了那個新竹空地的現實地址，並標注了一個問號。這不是答案。這是一個可以被驗證的方向。",
+        "base": "你把六個數字逐一寫下。四個重合：24.98，121.54。剩下兩個與你紀錄本裡的數字有偏移——微小的，但確定的。這是部分重合——不足以確認，足以繼續追蹤。你在紀錄本裡圈起了那個新竹空地的現實地址，並標注了一個問號。這不是答案。這是一個可以被驗證的方向。",
         "modifiers": {}
       }
     },
     {
       "id": "B",
       "label": "不記錄數字，專注觀察建築本身的細節",
-      "effects": { "insight": 10, "resonance": 10, "strain": 8 },
+      "effects": { "insight": 10, "resonance": 10, "strain": 5 },
       "plantsFlags": [],
       "removesFlags": [],
       "timers": [],
