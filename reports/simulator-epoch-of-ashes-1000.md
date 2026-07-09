@@ -3,7 +3,7 @@
 **Instance:** `epoch-of-ashes`  
 **Runs:** 1000  
 **Base seed:** 42  
-**Generated:** 2026-07-09T15:52:00.403Z  
+**Generated:** 2026-07-09T21:38:06.538Z  
 
 ## 1. Event Trigger Rates
 

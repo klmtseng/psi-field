@@ -97,6 +97,13 @@ export interface SimulationStats {
   deadEvents: string[];
   // Unreachable endings (0% reach rate)
   unreachableEndings: string[];
+  // In-run repetition: max consecutive same-event streak across all runs
+  maxConsecutiveRepeat: number;
+  // Per-run max consecutive repeat distribution: how many runs hit each max value
+  consecutiveRepeatDistribution: Record<number, number>;
+  // Resource out-of-bounds check: count of runs that ended with any resource outside [0,100]
+  // (should be 0 after clamp fix — asserted in report)
+  resourceOutOfBoundsCount: number;
 }
 
 function countTripleHigh(log: GameLogEntry[]): number {
@@ -144,6 +151,9 @@ export function runSimulation(content: Content, runs: number, baseSeed: number):
   let totalFlagSum = 0;
   let totalTimerSum = 0;
   let totalCycles = 0;
+  let globalMaxConsecutiveRepeat = 0;
+  const consecutiveRepeatDistribution: Record<number, number> = {};
+  let resourceOutOfBoundsCount = 0;
 
   for (let i = 0; i < runs; i++) {
     // Each run: unique RNG seed = baseSeed * 1000 + i (avoids overlap)
@@ -157,8 +167,6 @@ export function runSimulation(content: Content, runs: number, baseSeed: number):
 
     // Track triggered events
     const seenInRun = new Set<string>();
-    let totalFlagsInRun = 0;
-    let totalTimersInRun = 0;
 
     for (const entry of state.log) {
       if (!seenInRun.has(entry.eventId)) {
@@ -188,6 +196,30 @@ export function runSimulation(content: Content, runs: number, baseSeed: number):
     totalFlagSum += state.activeFlags.size;
     totalTimerSum += state.activeTimers.length;
     totalCycles += state.log.length;
+
+    // ── In-run consecutive repeat detection ─────────────────────────────────
+    // Scan the log for max consecutive streak of the same eventId
+    let runMaxRepeat = 1;
+    if (state.log.length > 1) {
+      let streak = 1;
+      for (let j = 1; j < state.log.length; j++) {
+        if (state.log[j].eventId === state.log[j - 1].eventId) {
+          streak++;
+          if (streak > runMaxRepeat) runMaxRepeat = streak;
+        } else {
+          streak = 1;
+        }
+      }
+    } else {
+      runMaxRepeat = state.log.length; // 0 or 1
+    }
+    if (runMaxRepeat > globalMaxConsecutiveRepeat) globalMaxConsecutiveRepeat = runMaxRepeat;
+    consecutiveRepeatDistribution[runMaxRepeat] = (consecutiveRepeatDistribution[runMaxRepeat] ?? 0) + 1;
+
+    // ── Resource out-of-bounds check ─────────────────────────────────────────
+    // After clamp fix, all resources should be in [0, 100] at game end
+    const outOfBounds = Object.values(state.resources).some(v => v < 0 || v > 100);
+    if (outOfBounds) resourceOutOfBoundsCount++;
   }
 
   // Compute rates
@@ -232,6 +264,9 @@ export function runSimulation(content: Content, runs: number, baseSeed: number):
     avgActiveTimers,
     deadEvents,
     unreachableEndings,
+    maxConsecutiveRepeat: globalMaxConsecutiveRepeat,
+    consecutiveRepeatDistribution,
+    resourceOutOfBoundsCount,
   };
 }
 
@@ -327,6 +362,37 @@ export function generateReport(stats: SimulationStats, content: Content): string
   lines.push(`| Avg active timers at game end | ${stats.avgActiveTimers.toFixed(2)} |`);
   lines.push(``);
 
+  // ── Section 6: In-run event repetition (VA Fix 9) ──
+  lines.push(`## 6. In-Run Event Repetition`);
+  lines.push(``);
+  lines.push(`> Max consecutive same-event streak across all ${stats.runs} runs. Gate (non-fatal): max ≤ 3 per run.`);
+  lines.push(``);
+  lines.push(`| Metric | Value |`);
+  lines.push(`|--------|-------|`);
+  lines.push(`| Global max consecutive repeat (across all runs) | **${stats.maxConsecutiveRepeat}** |`);
+  lines.push(`| Gate threshold | 3 |`);
+  lines.push(`| Status | ${stats.maxConsecutiveRepeat <= 3 ? "PASS ✓ (informational)" : "**WARN ⚠ max > 3**"} |`);
+  lines.push(``);
+  lines.push(`**Consecutive repeat distribution** (per-run max streak → count of runs):`);
+  lines.push(``);
+  lines.push(`| Max streak in run | # of runs |`);
+  lines.push(`|-------------------|-----------|`);
+  for (const [streak, count] of Object.entries(stats.consecutiveRepeatDistribution).sort(([a], [b]) => Number(a) - Number(b))) {
+    lines.push(`| ${streak} | ${count} |`);
+  }
+  lines.push(``);
+
+  // ── Section 7: Resource out-of-bounds (VA Fix 3 assertion) ──
+  lines.push(`## 7. Resource Bounds Assertion (clamp check)`);
+  lines.push(``);
+  lines.push(`> After clamp fix: all resources should be in [0, 100] at game end. Out-of-bounds count must be 0.`);
+  lines.push(``);
+  lines.push(`| Metric | Value |`);
+  lines.push(`|--------|-------|`);
+  lines.push(`| Runs with out-of-bounds resource at game end | ${stats.resourceOutOfBoundsCount} |`);
+  lines.push(`| Status | ${stats.resourceOutOfBoundsCount === 0 ? "PASS ✓ (all resources in [0,100])" : `**FAIL ✗ (${stats.resourceOutOfBoundsCount} runs had out-of-bounds values)**`} |`);
+  lines.push(``);
+
   // ── Summary / Gate result ──
   lines.push(`## Summary`);
   lines.push(``);
@@ -338,6 +404,9 @@ export function generateReport(stats: SimulationStats, content: Content): string
   if (stats.deathSpiralRate > 5) {
     failures.push(`Death-spiral rate ${stats.deathSpiralRate.toFixed(2)}% > 5% threshold`);
   }
+  if (stats.resourceOutOfBoundsCount > 0) {
+    failures.push(`Resource out-of-bounds in ${stats.resourceOutOfBoundsCount} runs (clamp invariant violated)`);
+  }
 
   if (failures.length === 0) {
     lines.push(`**Result: PASS ✓**`);
@@ -345,6 +414,8 @@ export function generateReport(stats: SimulationStats, content: Content): string
     lines.push(`All §8.2 checks passed:`);
     lines.push(`- No unreachable endings`);
     lines.push(`- Death-spiral rate ${stats.deathSpiralRate.toFixed(2)}% ≤ 5%`);
+    lines.push(`- Resource bounds: all in [0,100] (0 violations)`);
+    lines.push(`- Max consecutive event repeat: ${stats.maxConsecutiveRepeat} (gate: ≤3, informational)`);
     if (stats.deadEvents.length > 0) {
       lines.push(`- Dead events (0% trigger) noted (non-fatal): ${stats.deadEvents.join(", ")}`);
     }
