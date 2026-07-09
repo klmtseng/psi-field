@@ -257,3 +257,87 @@ test("probability: multiple active modifiers all sum correctly", () => {
   });
   assert.strictEqual(result, 35);  // 5 + 20 + 15 - 5 = 35
 });
+
+// ── requiredResources (new §7.3 extension) ───────────────────────────────────
+
+test("probability: requiredResources gte satisfied → normal calc", () => {
+  const event = makeEvent({
+    baseProbability: 50,
+    requiredResources: { insight: { gte: 30 } },
+  });
+  const result = calcProbability(event, {
+    activeFlags: new Set(),
+    currentCycle: 5,
+    triggeredOnceOnly: new Set(),
+    resources: { insight: 35 },
+  });
+  assert.strictEqual(result, 50);
+});
+
+test("probability: requiredResources gte not met → 0", () => {
+  const event = makeEvent({
+    baseProbability: 50,
+    requiredResources: { insight: { gte: 30 } },
+  });
+  const result = calcProbability(event, {
+    activeFlags: new Set(),
+    currentCycle: 5,
+    triggeredOnceOnly: new Set(),
+    resources: { insight: 20 },
+  });
+  assert.strictEqual(result, 0);
+});
+
+test("probability: requiredResources lte satisfied → normal calc", () => {
+  const event = makeEvent({
+    baseProbability: 40,
+    requiredResources: { strain: { lte: 50 } },
+  });
+  const result = calcProbability(event, {
+    activeFlags: new Set(),
+    currentCycle: 5,
+    triggeredOnceOnly: new Set(),
+    resources: { strain: 30 },
+  });
+  assert.strictEqual(result, 40);
+});
+
+test("probability: requiredResources lte not met → 0", () => {
+  const event = makeEvent({
+    baseProbability: 40,
+    requiredResources: { strain: { lte: 50 } },
+  });
+  const result = calcProbability(event, {
+    activeFlags: new Set(),
+    currentCycle: 5,
+    triggeredOnceOnly: new Set(),
+    resources: { strain: 80 },
+  });
+  assert.strictEqual(result, 0);
+});
+
+test("probability: requiredResources absent (no field) → no restriction", () => {
+  const event = makeEvent({ baseProbability: 25 });
+  const result = calcProbability(event, {
+    activeFlags: new Set(),
+    currentCycle: 5,
+    triggeredOnceOnly: new Set(),
+    resources: { insight: 0 },
+  });
+  assert.strictEqual(result, 25);
+});
+
+test("probability: requiredResources resource missing from state defaults to 0", () => {
+  // resource not present in state → treated as 0
+  const event = makeEvent({
+    baseProbability: 50,
+    requiredResources: { insight: { gte: 30 } },
+  });
+  const result = calcProbability(event, {
+    activeFlags: new Set(),
+    currentCycle: 5,
+    triggeredOnceOnly: new Set(),
+    resources: {}, // insight absent
+  });
+  assert.strictEqual(result, 0);
+});

@@ -30,6 +30,7 @@ interface Instance {
   name: string;
   maxCycle: number;
   resources: Record<string, ResourceDef>;
+  defaultEnding?: string;
 }
 
 interface Timer {
@@ -72,6 +73,7 @@ interface Event {
   onceOnly: boolean;
   tension: "high" | "mid" | "low" | "rest";
   requiredFlags: string[];
+  requiredResources?: Record<string, { gte?: number; lte?: number }>;
   forbiddenFlags: string[];
   probabilityModifiers: Record<string, number>;
   frame: string;
@@ -84,6 +86,7 @@ interface EndingCondition {
   flags?: string[];
   resources?: Record<string, { gte?: number; lte?: number }>;
   resourceCollapse?: string;
+  forbiddenFlags?: string[];
 }
 
 interface Ending {
@@ -261,7 +264,7 @@ function loadInstance(dir: string): {
 
 // ─── Check 2: Dangling flags (error) ────────────────────────────────────────
 
-function checkDanglingFlags(flags: Flag[], events: Event[]): Diag[] {
+function checkDanglingFlags(flags: Flag[], events: Event[], endings: Ending[]): Diag[] {
   const defined = new Set(flags.map(f => f.id));
   const diags: Diag[] = [];
 
@@ -290,6 +293,51 @@ function checkDanglingFlags(flags: Flag[], events: Event[]): Diag[] {
         for (const f of t.cancelledByFlags) checkRef(f, `${cloc}.timers[${t.id}].cancelledByFlags`);
       }
     }
+  }
+
+  // Check ending.condition.forbiddenFlags
+  for (const en of endings) {
+    const eloc = `ending '${en.id}'`;
+    for (const f of (en.condition.forbiddenFlags ?? [])) {
+      checkRef(f, `${eloc}.condition.forbiddenFlags`);
+    }
+  }
+
+  return diags;
+}
+
+// ─── Check 2b: requiredResources resource names exist in instance (error) ────
+
+function checkRequiredResources(instance: Instance, events: Event[]): Diag[] {
+  const defined = new Set(Object.keys(instance.resources));
+  const diags: Diag[] = [];
+  for (const ev of events) {
+    if (!ev.requiredResources) continue;
+    for (const resId of Object.keys(ev.requiredResources)) {
+      if (!defined.has(resId)) {
+        diags.push({
+          level: "error",
+          check: "required-resources",
+          message: `Event '${ev.id}'.requiredResources references resource '${resId}' which is not defined in instance.resources`,
+        });
+      }
+    }
+  }
+  return diags;
+}
+
+// ─── Check 2c: defaultEnding must reference a defined ending (error) ─────────
+
+function checkDefaultEnding(instance: Instance, endings: Ending[]): Diag[] {
+  const diags: Diag[] = [];
+  if (!instance.defaultEnding) return diags;
+  const endingIds = new Set(endings.map(e => e.id));
+  if (!endingIds.has(instance.defaultEnding)) {
+    diags.push({
+      level: "error",
+      check: "default-ending",
+      message: `instance.defaultEnding '${instance.defaultEnding}' is not defined in endings`,
+    });
   }
   return diags;
 }
@@ -497,8 +545,10 @@ function validate(instanceDir: string): { diags: Diag[]; errorCount: number; war
 
   let { instance, flags, events, endings, diags } = loadInstance(dir);
 
-  // Run all 8 checks
-  diags.push(...checkDanglingFlags(flags, events));
+  // Run all checks (original 8 + new 2b/2c for schema extensions)
+  diags.push(...checkDanglingFlags(flags, events, endings));
+  diags.push(...checkRequiredResources(instance, events));
+  diags.push(...checkDefaultEnding(instance, endings));
   diags.push(...checkFlagLeak(flags, events));
   diags.push(...checkDeadEventMutex(flags, events));
   diags.push(...checkTimerTargets(events));

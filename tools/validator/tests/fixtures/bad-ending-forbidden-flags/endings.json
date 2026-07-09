@@ -1,0 +1,12 @@
+[
+  {
+    "id": "end1",
+    "name": "End 1",
+    "condition": {
+      "flags": ["flag_a"],
+      "forbiddenFlags": ["undefined_forbidden_flag"]
+    },
+    "tone": "open",
+    "text": "The end."
+  }
+]

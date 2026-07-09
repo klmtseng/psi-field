@@ -346,3 +346,133 @@ test("scheduler: after 2 consecutive high, high events get reduced weight (stati
   assert.ok(ratio > 0.65 && ratio < 0.90,
     `REST win ratio should be ~0.75, got ${ratio.toFixed(2)}`);
 });
+
+// ── forbiddenFlags on EndingCondition (new §7.5 extension) ───────────────────
+
+test("scheduler: ending.condition.forbiddenFlags — ending fires when no forbidden flag active", () => {
+  const content = makeContent({
+    flags: [
+      { id: "flag_a", name: "A", group: "g", mutex: [] },
+      { id: "obsession", name: "Obsession", group: "g", mutex: [] },
+    ],
+    events: [
+      makeEvent({
+        id: "E01",
+        type: "seed",
+        baseProbability: 100,
+        onceOnly: false,
+        choices: [makeChoice({ plantsFlags: ["flag_a"] })],
+      }),
+    ],
+    endings: [
+      {
+        id: "quiet_life",
+        name: "Quiet Life",
+        condition: { flags: ["flag_a"], forbiddenFlags: ["obsession"] },
+        tone: "peaceful",
+        text: "Peace.",
+      },
+      {
+        id: "bankruptcy",
+        name: "Bankruptcy",
+        condition: { resourceCollapse: "treasury" },
+        tone: "tragic",
+        text: "Broke.",
+      },
+    ],
+  });
+  const state = makeInitialState(content);
+  // flag_a active, obsession not active → quiet_life should trigger
+  state.activeFlags.add("flag_a");
+  runCycle(content, state, alwaysA, makeRNG(1));
+  assert.strictEqual(state.endingId, "quiet_life", "ending should fire when forbiddenFlag not active");
+});
+
+test("scheduler: ending.condition.forbiddenFlags — ending blocked when forbidden flag active", () => {
+  const content = makeContent({
+    flags: [
+      { id: "flag_a", name: "A", group: "g", mutex: [] },
+      { id: "obsession", name: "Obsession", group: "g", mutex: [] },
+    ],
+    events: [
+      makeEvent({
+        id: "E01",
+        type: "seed",
+        baseProbability: 100,
+        onceOnly: false,
+        choices: [makeChoice({ plantsFlags: ["flag_a"] })],
+      }),
+    ],
+    endings: [
+      {
+        id: "quiet_life",
+        name: "Quiet Life",
+        condition: { flags: ["flag_a"], forbiddenFlags: ["obsession"] },
+        tone: "peaceful",
+        text: "Peace.",
+      },
+      {
+        id: "bankruptcy",
+        name: "Bankruptcy",
+        condition: { resourceCollapse: "treasury" },
+        tone: "tragic",
+        text: "Broke.",
+      },
+    ],
+  });
+  const state = makeInitialState(content);
+  // Both flag_a and obsession active → quiet_life blocked
+  state.activeFlags.add("flag_a");
+  state.activeFlags.add("obsession");
+  runCycle(content, state, alwaysA, makeRNG(1));
+  assert.strictEqual(state.endingId, null, "ending should be blocked when forbiddenFlag is active");
+  assert.strictEqual(state.ended, false, "game should still be running");
+});
+
+// ── defaultEnding on Instance (new §7.2 extension) ───────────────────────────
+
+test("scheduler: instance.defaultEnding used when maxCycle reached with no ending", () => {
+  const content: Content = {
+    instance: {
+      id: "test",
+      name: "Test",
+      maxCycle: 1,
+      resources: {},
+      defaultEnding: "timeout_ending",
+    },
+    flags: [],
+    events: [makeEvent({ id: "E01", type: "seed", baseProbability: 100, onceOnly: false, choices: [makeChoice()] })],
+    endings: [
+      {
+        id: "timeout_ending",
+        name: "Timeout",
+        condition: {},
+        tone: "neutral",
+        text: "Time ran out.",
+      },
+    ],
+  };
+  const state = makeInitialState(content);
+  runCycle(content, state, alwaysA, makeRNG(1));
+  assert.strictEqual(state.ended, true, "game should end at maxCycle");
+  assert.strictEqual(state.endingId, "timeout_ending", "defaultEnding should be applied at maxCycle");
+});
+
+test("scheduler: no defaultEnding → endingId remains null at maxCycle", () => {
+  const content: Content = {
+    instance: {
+      id: "test",
+      name: "Test",
+      maxCycle: 1,
+      resources: {},
+      // no defaultEnding
+    },
+    flags: [],
+    events: [makeEvent({ id: "E01", type: "seed", baseProbability: 100, onceOnly: false, choices: [makeChoice()] })],
+    endings: [],
+  };
+  const state = makeInitialState(content);
+  runCycle(content, state, alwaysA, makeRNG(1));
+  assert.strictEqual(state.ended, true, "game should end at maxCycle");
+  assert.strictEqual(state.endingId, null, "endingId should remain null when no defaultEnding");
+});

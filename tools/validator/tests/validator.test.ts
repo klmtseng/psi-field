@@ -122,6 +122,42 @@ test("Check 8 – modifier-priority: duplicate priority in stateModifiers caught
   );
 });
 
+// ─── Check 2b: requiredResources references undefined resource (error) ─────────
+
+test("Check 2b – required-resources: requiredResources referencing undefined resource caught as error", () => {
+  const result = validate(fixture("bad-required-resources"));
+  const errs = result.diags.filter(d => d.level === "error" && d.check === "required-resources");
+  assert.ok(errs.length > 0, `Expected required-resources errors, got none. Diags: ${JSON.stringify(result.diags)}`);
+  assert.ok(
+    errs.some(d => d.message.includes("nonexistent_resource")),
+    `Expected 'nonexistent_resource' in error. Got: ${errs.map(d => d.message).join("; ")}`
+  );
+});
+
+// ─── Check 2c: ending.condition.forbiddenFlags references undefined flag (error) ──
+
+test("Check 2c – dangling-flag: ending.condition.forbiddenFlags referencing undefined flag caught as error", () => {
+  const result = validate(fixture("bad-ending-forbidden-flags"));
+  const errs = result.diags.filter(d => d.level === "error" && d.check === "dangling-flag");
+  assert.ok(errs.length > 0, `Expected dangling-flag errors, got none. Diags: ${JSON.stringify(result.diags)}`);
+  assert.ok(
+    errs.some(d => d.message.includes("undefined_forbidden_flag")),
+    `Expected 'undefined_forbidden_flag' in error. Got: ${errs.map(d => d.message).join("; ")}`
+  );
+});
+
+// ─── Check 2d: defaultEnding references undefined ending (error) ──────────────
+
+test("Check 2d – default-ending: instance.defaultEnding referencing undefined ending caught as error", () => {
+  const result = validate(fixture("bad-default-ending"));
+  const errs = result.diags.filter(d => d.level === "error" && d.check === "default-ending");
+  assert.ok(errs.length > 0, `Expected default-ending errors, got none. Diags: ${JSON.stringify(result.diags)}`);
+  assert.ok(
+    errs.some(d => d.message.includes("nonexistent_ending")),
+    `Expected 'nonexistent_ending' in error. Got: ${errs.map(d => d.message).join("; ")}`
+  );
+});
+
 // ─── Epoch of Ashes official fixture: 0 errors ───────────────────────────────
 
 test("Epoch of Ashes fixture: 0 errors (warnings allowed)", () => {
