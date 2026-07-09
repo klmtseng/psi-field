@@ -1,0 +1,51 @@
+{
+  "id": "PF-E03",
+  "type": "reactive",
+  "baseProbability": 8,
+  "cycleRange": [3, 12],
+  "onceOnly": true,
+  "tension": "mid",
+  "requiredFlags": [],
+  "forbiddenFlags": [],
+  "probabilityModifiers": { "systematic_records": 40, "cube_witnessed": 15 },
+  "frame": "今晚的節點比前幾次都穩定。你的視角落在一片空地的邊緣——那裡有一棵樹。不，不完全是樹。它的主幹是螺旋形的，每一層側枝都比上一層旋轉了一個固定的角度，精準、重複、幾乎像是被設計出來的。葉片的形狀是你在任何植物圖鑑上都找不到的——邊緣有三角形的缺刻，但排列方式不像蟲咬，更像是一種語法。你繞著它走了一圈，確認這個規律存在於每一個分枝、每一片葉子。",
+  "stateModifiers": [
+    {
+      "flag": "systematic_records",
+      "priority": 2,
+      "text": "你立刻開始計算：如果測量相鄰兩層側枝的夾角，你得到的數字大約是一百三十七點五度。你認識這個數字。黃金角。地球植物用它最大化葉片的受光面積。這裡的植物用著同樣的數學，但長出的形態完全不同。"
+    },
+    {
+      "flag": "cube_witnessed",
+      "priority": 1,
+      "text": "你想起立方體下沉時的那種確定感——不是恐懼，而是某個規律被你的大腦認出來的瞬間。這棵樹給了你同樣的感覺：這是被設計的，或者說，是在某個更深的規則下生長的。"
+    }
+  ],
+  "comboOverrides": [],
+  "choices": [
+    {
+      "id": "A",
+      "label": "仔細記錄每一個角度與形態特徵",
+      "effects": { "insight": 20, "resonance": 10, "strain": 5 },
+      "plantsFlags": [],
+      "removesFlags": [],
+      "timers": [],
+      "consequence": {
+        "base": "你在這棵樹旁邊待了很長時間——在觀測世界的時間裡。葉序角一百三十七點五度，誤差不超過半度。你把這個數字記進紀錄，標注：「大腦不可能無中生有這個數字。」這是你第一條真正的線索。",
+        "modifiers": {}
+      }
+    },
+    {
+      "id": "B",
+      "label": "摘下一片葉子，試著帶回來",
+      "effects": { "insight": 10, "strain": 7, "reality": -10, "resonance": 15 },
+      "plantsFlags": ["reality_bleed"],
+      "removesFlags": [],
+      "timers": [],
+      "consequence": {
+        "base": "你伸手摘了一片葉子。指尖有觸感，有葉片的涼意。然後你醒來——手裡什麼都沒有。但你的右手食指留著一道輕微的紅痕，像是接觸過什麼邊緣銳利的東西。你盯著這道紅痕看了很久，沒有辦法解釋它。",
+        "modifiers": {}
+      }
+    }
+  ]
+}

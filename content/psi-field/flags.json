@@ -1,0 +1,65 @@
+[
+  {
+    "id": "cube_witnessed",
+    "name": "立方體目擊",
+    "group": "trigger",
+    "mutex": [],
+    "description": "漫遊者目擊到黑色立方體穿透現實表層，能力隨之啟動"
+  },
+  {
+    "id": "systematic_records",
+    "name": "系統化記錄",
+    "group": "method",
+    "mutex": ["obsession"],
+    "description": "漫遊者以冷靜分類的方式記錄觀測細節，與執念搜索互斥"
+  },
+  {
+    "id": "obsession",
+    "name": "執念搜索",
+    "group": "method",
+    "mutex": ["systematic_records"],
+    "description": "漫遊者受強烈執念驅動，不計代價地尋找節點，與系統化記錄互斥"
+  },
+  {
+    "id": "person_encountered",
+    "name": "被看見",
+    "group": "node",
+    "mutex": [],
+    "description": "漫遊者在觀測世界中與那個人發生過目光接觸，節點不可重訪"
+  },
+  {
+    "id": "person_lost",
+    "name": "節點已失",
+    "group": "node",
+    "mutex": [],
+    "description": "漫遊者選擇逃離後節點消散，那個人不再可及"
+  },
+  {
+    "id": "reality_bleed",
+    "name": "現實滲透",
+    "group": "perception",
+    "mutex": [],
+    "description": "觀測經驗開始滲透回漫遊者對現實的感知，日常細節出現異常"
+  },
+  {
+    "id": "coordinates_confirmed",
+    "name": "座標確認",
+    "group": "evidence",
+    "mutex": [],
+    "description": "漫遊者從觀測世界提取到部分座標資訊，與現實座標存在統計性重合"
+  },
+  {
+    "id": "symbol_found",
+    "name": "符號發現",
+    "group": "evidence",
+    "mutex": [],
+    "description": "漫遊者在現實層的圍欄上發現與觀測世界文字系統重合的符號"
+  },
+  {
+    "id": "stopped_observing",
+    "name": "主動停止觀測",
+    "group": "choice",
+    "mutex": [],
+    "description": "漫遊者選擇放下觀測，讓節點在無人凝視中保持潛在狀態"
+  }
+]

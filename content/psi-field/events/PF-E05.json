@@ -1,0 +1,51 @@
+{
+  "id": "PF-E05",
+  "type": "reactive",
+  "baseProbability": 5,
+  "cycleRange": [4, 20],
+  "onceOnly": false,
+  "tension": "mid",
+  "requiredFlags": ["person_lost"],
+  "forbiddenFlags": [],
+  "probabilityModifiers": { "obsession": 35, "person_lost": 20 },
+  "frame": "你回到那個室內空間——或者說，你試圖回到它。節點還在，結構還在，裝置還在牆上，窗戶的光線角度和你記憶裡一模一樣。但那個位置是空的。房間裡沒有任何人。你在這個空間裡站了很長的時間，等待某個不知道是什麼的東西出現。什麼都沒有出現。你開始懷疑：是你來得太晚，還是根本就是你選擇逃開的那一刻，讓某件事永久地關閉了。",
+  "stateModifiers": [
+    {
+      "flag": "obsession",
+      "priority": 2,
+      "text": "你無法停止回到這個地方。每次觀測，你都首先嘗試找到那個人的位置。每次都是一樣的結果。你開始對自己的判斷失去信任——但你繼續嘗試。"
+    },
+    {
+      "flag": "person_lost",
+      "priority": 1,
+      "text": "節點已失的感覺是一種很特定的空洞感，不像失去一個地方，更像是失去了自己是否真正看見過某件事的確信。"
+    }
+  ],
+  "comboOverrides": [],
+  "choices": [
+    {
+      "id": "A",
+      "label": "仔細搜索房間的每個角落，找任何遺留的痕跡",
+      "effects": { "insight": 10, "strain": 5, "reality": -8 },
+      "plantsFlags": ["obsession"],
+      "removesFlags": [],
+      "timers": [],
+      "consequence": {
+        "base": "你找到了一些東西——不是那個人，而是牆上裝置的一個細節，在你第一次觀測時被忽略的刻痕。你把它記下來，但你不確定這是新的訊息，還是你的大腦在空洞中自動填充意義。",
+        "modifiers": {}
+      }
+    },
+    {
+      "id": "B",
+      "label": "承認這個節點已經關閉，換個方向",
+      "effects": { "reality": 8, "strain": 5, "resonance": -5 },
+      "plantsFlags": [],
+      "removesFlags": ["obsession"],
+      "timers": [],
+      "consequence": {
+        "base": "你放開了對這個空間的注意力，讓節點自然消退。有些事情在你選擇退出的那一刻就已經決定了。承認這一點比繼續尋找要難一些，但它讓你的呼吸稍微平穩了下來。",
+        "modifiers": {}
+      }
+    }
+  ]
+}

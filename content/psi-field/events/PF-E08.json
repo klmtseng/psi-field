@@ -1,0 +1,52 @@
+{
+  "id": "PF-E08",
+  "type": "compound",
+  "baseProbability": 0,
+  "cycleRange": [6, 18],
+  "onceOnly": true,
+  "tension": "high",
+  "requiredFlags": ["systematic_records"],
+  "requiredResources": { "insight": { "gte": 45 } },
+  "forbiddenFlags": [],
+  "probabilityModifiers": { "systematic_records": 50, "cube_witnessed": 20 },
+  "frame": "你在觀測世界的某個建築外牆看見了一組數字。不是符號系統的文字，而是阿拉伯數字——就是你認識的那種。它們刻在一塊金屬板上，像是門牌或工程編號：六個數字，排成兩組。你的手開始微微顫抖，因為你認識其中四個。",
+  "stateModifiers": [
+    {
+      "flag": "systematic_records",
+      "priority": 2,
+      "text": "你在紀錄本裡找到了參照：24.9837，121.5411。你把觀測世界裡的數字和你的紀錄並排——四個數字重合，兩個不同。這不是完全一致，這是部分重合，統計性的，不能作為確認，但也不能被忽視。你把這個發現標注為「需要交叉驗證」，然後試著記住那兩個不同的數字。"
+    },
+    {
+      "flag": "cube_witnessed",
+      "priority": 1,
+      "text": "你想起立方體在現實中沉入地面的位置——那是新竹某條你不熟悉的街。如果這組座標指向的也是新竹，那意味著什麼你現在還說不清楚。但你知道你下次去新竹要帶著紀錄本。"
+    }
+  ],
+  "comboOverrides": [],
+  "choices": [
+    {
+      "id": "A",
+      "label": "仔細記錄六位數字，嘗試確認哪四位與現實座標重合",
+      "effects": { "insight": 25, "strain": 6 },
+      "plantsFlags": ["coordinates_confirmed"],
+      "removesFlags": [],
+      "timers": [],
+      "consequence": {
+        "base": "你把六個數字逐一寫下。四個重合：24.98，121.54。兩個不同，一個大一，一個少三。這是部分重合——不足以確認，足以繼續追蹤。你在紀錄本裡圈起了那個新竹空地的現實地址，並標注了一個問號。這不是答案。這是一個可以被驗證的方向。",
+        "modifiers": {}
+      }
+    },
+    {
+      "id": "B",
+      "label": "不記錄數字，專注觀察建築本身的細節",
+      "effects": { "insight": 10, "resonance": 10, "strain": 8 },
+      "plantsFlags": [],
+      "removesFlags": [],
+      "timers": [],
+      "consequence": {
+        "base": "你讓那組數字自然進入眼簾，沒有刻意去記憶。建築本身更有趣——它的結構方式和任何你見過的建築都不一樣，內部似乎沒有樓板，而是一條連續的螺旋坡道。這個細節讓你想到螺旋樹。某種原則在這裡反覆出現。",
+        "modifiers": {}
+      }
+    }
+  ]
+}

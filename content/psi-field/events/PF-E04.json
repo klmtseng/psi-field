@@ -1,0 +1,45 @@
+{
+  "id": "PF-E04",
+  "type": "reactive",
+  "baseProbability": 8,
+  "cycleRange": [3, 10],
+  "onceOnly": true,
+  "tension": "high",
+  "requiredFlags": [],
+  "forbiddenFlags": ["person_encountered"],
+  "probabilityModifiers": { "systematic_records": 30, "reality_bleed": 15 },
+  "frame": "這次的畫面比以往都清楚。你的視角飄進一個室內空間……有一個人背對你站著。",
+  "stateModifiers": [
+    { "flag": "systematic_records", "priority": 2, "text": "你下意識開始記錄細節——牆面的顏色代碼、裝置的形狀分類。" },
+    { "flag": "reality_bleed", "priority": 1, "text": "這個空間讓你想起白天在捷運上瞥見的某個反射。你甩不掉這個聯想。" }
+  ],
+  "comboOverrides": [],
+  "choices": [
+    {
+      "id": "A",
+      "label": "撐住，不要逃",
+      "effects": { "strain": 8, "resonance": 15, "insight": 10 },
+      "plantsFlags": ["person_encountered"],
+      "removesFlags": [],
+      "timers": [],
+      "consequence": {
+        "base": "那個人緩慢地轉過身來。眼神精準地落在你的位置上。",
+        "modifiers": { "reality_bleed": "而在眼神接觸的瞬間，你聞到了現實中臥室的味道——兩個世界在這一秒重疊了。" }
+      }
+    },
+    {
+      "id": "B",
+      "label": "立刻脫離",
+      "effects": { "strain": 8, "reality": -10 },
+      "plantsFlags": ["person_encountered", "person_lost"],
+      "removesFlags": [],
+      "timers": [
+        { "id": "t-lost", "flag": "person_lost", "delayCycles": 1, "spawnsEvent": "PF-E05", "cancelledByFlags": [] }
+      ],
+      "consequence": {
+        "base": "你猛地睜開眼睛。心跳如鼓。鼻腔裡有鐵鏽味。",
+        "modifiers": {}
+      }
+    }
+  ]
+}
