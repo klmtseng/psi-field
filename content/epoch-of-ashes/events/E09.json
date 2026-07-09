@@ -1,0 +1,71 @@
+{
+  "id": "E09",
+  "type": "compound",
+  "baseProbability": 0,
+  "cycleRange": [8, 20],
+  "onceOnly": true,
+  "tension": "high",
+  "requiredFlags": ["under_armed", "trade_debt"],
+  "forbiddenFlags": [],
+  "probabilityModifiers": {},
+  "frame": "地層十二區爆發了。武裝民眾佔領了三個糧食配給站和一個通訊樞紐。他們的要求清單已經送到你的桌上。",
+  "stateModifiers": [
+    {
+      "flag": "under_armed",
+      "priority": 2,
+      "text": "武器的種類和數量顯示地層的準備比任何人預計的都要充分。"
+    },
+    {
+      "flag": "trade_debt",
+      "priority": 1,
+      "text": "要求清單的第一條：廢除導致糧價上漲的貿易協議。"
+    }
+  ],
+  "comboOverrides": [],
+  "choices": [
+    {
+      "id": "A",
+      "label": "軍事鎮壓",
+      "effects": { "military": -20, "stability": -25, "treasury": -15 },
+      "plantsFlags": [],
+      "removesFlags": [],
+      "timers": [],
+      "consequence": {
+        "base": "鎮壓成功。配給站收復。但整個地層的眼神都變了。",
+        "modifiers": {}
+      }
+    },
+    {
+      "id": "B",
+      "label": "接受核心訴求，以改革換取撤退",
+      "effects": { "stability": 20, "treasury": -20, "starDust": 5 },
+      "plantsFlags": ["reform_seed"],
+      "removesFlags": ["under_armed", "trade_debt"],
+      "timers": [],
+      "consequence": {
+        "base": "武裝人員在三天內撤離。改革承諾寫入正式協議。這一次，你不能食言。",
+        "modifiers": {}
+      }
+    },
+    {
+      "id": "C",
+      "label": "包圍但不進攻，等待談判機會",
+      "effects": { "military": -10, "treasury": -10, "stability": 5 },
+      "plantsFlags": [],
+      "removesFlags": [],
+      "timers": [
+        {
+          "id": "t-standoff",
+          "flag": "under_armed",
+          "delayCycles": 2,
+          "spawnsEvent": "E10",
+          "cancelledByFlags": ["reform_seed"]
+        }
+      ],
+      "consequence": {
+        "base": "對峙持續。糧食配給開始短缺。時間站在哪一邊，取決於接下來的選擇。",
+        "modifiers": {}
+      }
+    }
+  ]
+}

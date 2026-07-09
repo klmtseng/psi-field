@@ -1,0 +1,68 @@
+{
+  "id": "E08",
+  "type": "compound",
+  "baseProbability": 0,
+  "cycleRange": [6, 18],
+  "onceOnly": true,
+  "tension": "high",
+  "requiredFlags": ["iron_expand", "council_scrutiny"],
+  "forbiddenFlags": [],
+  "probabilityModifiers": {},
+  "frame": "情報局截獲一份加密通訊——鐵衛指揮官、貿易協會代表、議會反對派領袖，三方正在秘密協調。議題：你的去留。",
+  "stateModifiers": [
+    {
+      "flag": "iron_expand",
+      "priority": 2,
+      "text": "鐵衛一方提供的條件是：若你下台，現有擴張行動將獲追認為合法。"
+    },
+    {
+      "flag": "council_scrutiny",
+      "priority": 1,
+      "text": "議會派的立場更複雜——他們要的是調查結果，不一定是你的位置。"
+    }
+  ],
+  "comboOverrides": [
+    {
+      "flags": ["iron_expand", "council_scrutiny"],
+      "text": "你面對的不是一個對手，而是三個各有所圖的勢力恰好在同一個點上找到了共識。"
+    }
+  ],
+  "choices": [
+    {
+      "id": "A",
+      "label": "先發制人，公開揭露三方密謀",
+      "effects": { "stability": 15, "military": -15, "starDust": -10 },
+      "plantsFlags": [],
+      "removesFlags": ["council_scrutiny", "under_armed"],
+      "timers": [],
+      "consequence": {
+        "base": "公開後的72小時是最危險的。但陽光是最好的消毒劑。三方聯盟在輿論壓力下裂解。",
+        "modifiers": {}
+      }
+    },
+    {
+      "id": "B",
+      "label": "秘密接觸議會派，提出改革換取退出密謀",
+      "effects": { "stability": 10, "treasury": -10 },
+      "plantsFlags": ["reform_seed"],
+      "removesFlags": ["council_scrutiny"],
+      "timers": [],
+      "consequence": {
+        "base": "議會派接受了條件。三方聯盟缺了一角。改革承諾的時間表成了你的政治保險。",
+        "modifiers": {}
+      }
+    },
+    {
+      "id": "C",
+      "label": "什麼都不做，等待事態發展",
+      "effects": { "stability": -10, "starDust": -5 },
+      "plantsFlags": [],
+      "removesFlags": [],
+      "timers": [],
+      "consequence": {
+        "base": "等待本身就是一種選擇。三方密謀繼續進行，你開始感覺到時間的壓力。",
+        "modifiers": {}
+      }
+    }
+  ]
+}

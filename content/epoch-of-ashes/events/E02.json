@@ -1,0 +1,52 @@
+{
+  "id": "E02",
+  "type": "seed",
+  "baseProbability": 100,
+  "cycleRange": [2, 5],
+  "onceOnly": true,
+  "tension": "mid",
+  "requiredFlags": [],
+  "forbiddenFlags": [],
+  "probabilityModifiers": {},
+  "frame": "貿易協會提出新稅率方案，要求大幅下調星屑出口稅換取艦隊保護合約。財務長在你面前攤開兩份試算表。",
+  "stateModifiers": [],
+  "comboOverrides": [],
+  "choices": [
+    {
+      "id": "A",
+      "label": "接受方案——降稅換保護，但要求議會審查合約",
+      "effects": { "treasury": -15, "military": 10, "stability": 5 },
+      "plantsFlags": ["trade_debt", "council_scrutiny"],
+      "removesFlags": ["iron_expand"],
+      "timers": [],
+      "consequence": {
+        "base": "協議簽署。貿易艦開始在航道巡邏，但財政部長臉色鐵青。",
+        "modifiers": {}
+      }
+    },
+    {
+      "id": "B",
+      "label": "拒絕，維持現行稅率",
+      "effects": { "treasury": 10, "stability": -10 },
+      "plantsFlags": [],
+      "removesFlags": [],
+      "timers": [],
+      "consequence": {
+        "base": "貿易協會退出會議。你保住了稅收，卻失去了一個可能的盟友。",
+        "modifiers": {}
+      }
+    },
+    {
+      "id": "C",
+      "label": "要求延遲三個週期，以改革取代讓步",
+      "effects": { "stability": 5, "starDust": -10 },
+      "plantsFlags": ["reform_seed"],
+      "removesFlags": [],
+      "timers": [],
+      "consequence": {
+        "base": "改革派人士歡呼，貿易商陣營分裂。不確定性在接下來幾個週期延燒。",
+        "modifiers": {}
+      }
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "id": "E05",
+  "type": "reactive",
+  "baseProbability": 7,
+  "cycleRange": [3, 15],
+  "onceOnly": false,
+  "tension": "high",
+  "requiredFlags": [],
+  "forbiddenFlags": [],
+  "probabilityModifiers": {
+    "under_armed": 50,
+    "iron_expand": 15,
+    "reform_seed": -25
+  },
+  "frame": "安全局在地層第七區發現一處武器庫——自製動能槍、通訊干擾器、數量足以武裝一個小隊的補給品。",
+  "stateModifiers": [
+    {
+      "flag": "under_armed",
+      "priority": 2,
+      "text": "武器的製造日期顯示這不是臨時起意——至少籌備了四個週期。"
+    },
+    {
+      "flag": "iron_expand",
+      "priority": 1,
+      "text": "鐵衛部隊要求授權直接清掃整個街區。"
+    }
+  ],
+  "comboOverrides": [],
+  "choices": [
+    {
+      "id": "A",
+      "label": "授權鐵衛清查行動",
+      "effects": { "military": 15, "stability": -20, "treasury": -10 },
+      "plantsFlags": [],
+      "removesFlags": [],
+      "timers": [],
+      "consequence": {
+        "base": "清查行動激烈。武器庫清除，但三名平民傷亡的消息傳遍了地層。",
+        "modifiers": {}
+      }
+    },
+    {
+      "id": "B",
+      "label": "低調處理，僅沒收武器不逮捕",
+      "effects": { "stability": 5, "military": -5 },
+      "plantsFlags": [],
+      "removesFlags": [],
+      "timers": [],
+      "consequence": {
+        "base": "武器沒收，當事人獲警告釋放。緊張降低，但根本問題依然存在。",
+        "modifiers": {}
+      }
+    },
+    {
+      "id": "C",
+      "label": "提出對話，以改革換取武器自願上繳",
+      "effects": { "stability": 15, "starDust": 5, "treasury": -5 },
+      "plantsFlags": ["reform_seed"],
+      "removesFlags": ["under_armed"],
+      "timers": [],
+      "consequence": {
+        "base": "談判桌上的沉默維持了很長時間。最終，武器陸續送來，改革承諾的時鐘開始倒數。",
+        "modifiers": {}
+      }
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+[
+  {
+    "id": "iron_expand",
+    "name": "鐵衛擴張",
+    "group": "military_posture",
+    "mutex": [],
+    "description": "鐵衛部隊開始在殖民地外擴張勢力範圍"
+  },
+  {
+    "id": "council_scrutiny",
+    "name": "議會稽查",
+    "group": "governance",
+    "mutex": [],
+    "description": "議會對行政體系展開正式稽查程序"
+  },
+  {
+    "id": "under_armed",
+    "name": "地層武裝",
+    "group": "threat",
+    "mutex": [],
+    "description": "地下層民眾已秘密武裝，隨時可能爆發"
+  },
+  {
+    "id": "pirate_emboldened",
+    "name": "流寇囂張",
+    "group": "order",
+    "mutex": ["morale_high"],
+    "description": "流寇艦隊活動頻繁，航道安全惡化"
+  },
+  {
+    "id": "central_doubt",
+    "name": "中央質疑",
+    "group": "governance",
+    "mutex": [],
+    "description": "中央星系對本殖民地管理層產生質疑"
+  },
+  {
+    "id": "trade_debt",
+    "name": "貿易負債",
+    "group": "economy",
+    "mutex": [],
+    "description": "貿易協議導致財政持續失血"
+  },
+  {
+    "id": "morale_high",
+    "name": "軍心高漲",
+    "group": "order",
+    "mutex": ["pirate_emboldened"],
+    "description": "軍隊士氣高昂，威懾效果顯著——與流寇囂張互斥"
+  },
+  {
+    "id": "reform_seed",
+    "name": "改革火種",
+    "group": "politics",
+    "mutex": [],
+    "description": "底層的改革意願開始凝聚成政治力量"
+  }
+]

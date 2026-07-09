@@ -1,0 +1,63 @@
+{
+  "id": "E10",
+  "type": "compound",
+  "baseProbability": 0,
+  "cycleRange": [10, 20],
+  "onceOnly": true,
+  "tension": "high",
+  "requiredFlags": ["central_doubt", "pirate_emboldened"],
+  "forbiddenFlags": [],
+  "probabilityModifiers": {},
+  "frame": "撤離艦「曙光號」在外圍軌道啟動了引擎。不是演習。艦長的聲明說：他要帶走任何願意離開的人。中央的回應是沉默。",
+  "stateModifiers": [
+    {
+      "flag": "central_doubt",
+      "priority": 2,
+      "text": "中央的沉默可能是默許，也可能是在等你先動手。沒有人知道。"
+    },
+    {
+      "flag": "pirate_emboldened",
+      "priority": 1,
+      "text": "流寇艦隊開始在撤離艦的航線外圍游弋。他們也在等待。"
+    }
+  ],
+  "comboOverrides": [],
+  "choices": [
+    {
+      "id": "A",
+      "label": "允許撤離，提供護送",
+      "effects": { "military": -10, "stability": -15, "starDust": 10 },
+      "plantsFlags": [],
+      "removesFlags": [],
+      "timers": [],
+      "consequence": {
+        "base": "曙光號離開了。帶走了12000人。殖民地變小了，但留下來的人態度更明確。",
+        "modifiers": {}
+      }
+    },
+    {
+      "id": "B",
+      "label": "攔截曙光號，要求返回",
+      "effects": { "military": 10, "stability": -20, "treasury": -10 },
+      "plantsFlags": [],
+      "removesFlags": ["reform_seed"],
+      "timers": [],
+      "consequence": {
+        "base": "曙光號被迫返回。艦長被逮捕。殖民地分裂為兩個截然不同的陣營。",
+        "modifiers": {}
+      }
+    },
+    {
+      "id": "B_alt",
+      "label": "向曙光號艦長提出妥協：留下願意留的，放走願意走的",
+      "effects": { "stability": 10, "starDust": 5 },
+      "plantsFlags": ["reform_seed"],
+      "removesFlags": ["central_doubt", "pirate_emboldened"],
+      "timers": [],
+      "consequence": {
+        "base": "協議達成。曙光號成為了一個選擇的符號，而非逃亡的符號。",
+        "modifiers": {}
+      }
+    }
+  ]
+}

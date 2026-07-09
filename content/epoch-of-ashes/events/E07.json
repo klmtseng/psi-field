@@ -1,0 +1,75 @@
+{
+  "id": "E07",
+  "type": "reactive",
+  "baseProbability": 6,
+  "cycleRange": [5, 18],
+  "onceOnly": false,
+  "tension": "mid",
+  "requiredFlags": [],
+  "forbiddenFlags": [],
+  "probabilityModifiers": {
+    "central_doubt": 45,
+    "trade_debt": 20,
+    "reform_seed": -15
+  },
+  "frame": "中央星系派遣特派稽查官抵達殖民地。任務書上寫著「例行審計」，但沒有人認為這是例行。",
+  "stateModifiers": [
+    {
+      "flag": "central_doubt",
+      "priority": 2,
+      "text": "稽查官直接要求訪問財政帳本與軍事調度記錄，跳過了正常行政程序。"
+    },
+    {
+      "flag": "trade_debt",
+      "priority": 1,
+      "text": "財政赤字欄在帳本上用紅字標注，你看見稽查官在那一頁停留了很長時間。"
+    }
+  ],
+  "comboOverrides": [],
+  "choices": [
+    {
+      "id": "A",
+      "label": "全面配合，主動提交所有文件",
+      "effects": { "stability": 10, "starDust": -5 },
+      "plantsFlags": [],
+      "removesFlags": ["central_doubt", "iron_expand"],
+      "timers": [],
+      "consequence": {
+        "base": "稽查進行得意外順利。特派官離開時給了一份措辭中性的報告。威脅暫時解除。",
+        "modifiers": {}
+      }
+    },
+    {
+      "id": "B",
+      "label": "配合但選擇性提交，對敏感記錄設訪問限制",
+      "effects": { "treasury": 5, "stability": -5 },
+      "plantsFlags": [],
+      "removesFlags": [],
+      "timers": [
+        {
+          "id": "t-audit-followup",
+          "flag": "central_doubt",
+          "delayCycles": 3,
+          "spawnsEvent": "E10",
+          "cancelledByFlags": ["reform_seed"]
+        }
+      ],
+      "consequence": {
+        "base": "稽查官接受了限制，但臨走前記下了某些數字。中央的後續行動只是時間問題。",
+        "modifiers": {}
+      }
+    },
+    {
+      "id": "C",
+      "label": "拒絕，援引地方自治條款",
+      "effects": { "stability": -15, "starDust": -10 },
+      "plantsFlags": ["central_doubt"],
+      "removesFlags": [],
+      "timers": [],
+      "consequence": {
+        "base": "稽查官面無表情地離開。三天後，中央發出了正式照會。",
+        "modifiers": {}
+      }
+    }
+  ]
+}

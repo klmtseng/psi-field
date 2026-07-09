@@ -1,0 +1,67 @@
+{
+  "id": "E06",
+  "type": "reactive",
+  "baseProbability": 8,
+  "cycleRange": [4, 18],
+  "onceOnly": false,
+  "tension": "high",
+  "requiredFlags": [],
+  "forbiddenFlags": [],
+  "probabilityModifiers": {
+    "pirate_emboldened": 45,
+    "morale_high": -15,
+    "trade_debt": 20
+  },
+  "frame": "偵察報告：流寇艦隊在外環航道集結，規模超過以往任何紀錄。他們不像是要劫掠——更像是要封鎖。",
+  "stateModifiers": [
+    {
+      "flag": "pirate_emboldened",
+      "priority": 2,
+      "text": "情報顯示流寇指揮官已宣稱這段航道為「自由航線」，向所有商船收取通行費。"
+    },
+    {
+      "flag": "trade_debt",
+      "priority": 1,
+      "text": "你的財政顧問提醒：若封鎖持續兩個週期，貿易赤字將轉為危機。"
+    }
+  ],
+  "comboOverrides": [],
+  "choices": [
+    {
+      "id": "A",
+      "label": "全力出擊，派遣主力艦隊驅散集結",
+      "effects": { "military": -15, "treasury": -15, "stability": 10 },
+      "plantsFlags": ["morale_high"],
+      "removesFlags": ["pirate_emboldened", "trade_debt"],
+      "timers": [],
+      "consequence": {
+        "base": "艦隊接戰。流寇散退，損失了三艘主力艦。殖民地廣播播出了勝利公告。",
+        "modifiers": {}
+      }
+    },
+    {
+      "id": "B",
+      "label": "談判，承認流寇的部分訴求換取撤退",
+      "effects": { "treasury": -10, "stability": -5, "starDust": 5 },
+      "plantsFlags": [],
+      "removesFlags": [],
+      "timers": [],
+      "consequence": {
+        "base": "協議達成。流寇撤退，但殖民地的軍事威信受到質疑。",
+        "modifiers": {}
+      }
+    },
+    {
+      "id": "C",
+      "label": "向中央求援",
+      "effects": { "stability": -10, "starDust": -10 },
+      "plantsFlags": ["central_doubt"],
+      "removesFlags": [],
+      "timers": [],
+      "consequence": {
+        "base": "求援信發出。中央的援軍要五個週期才能抵達。在此之前，殖民地只能靠自己。",
+        "modifiers": {}
+      }
+    }
+  ]
+}

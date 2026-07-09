@@ -1,0 +1,67 @@
+{
+  "id": "E04",
+  "type": "reactive",
+  "baseProbability": 8,
+  "cycleRange": [3, 15],
+  "onceOnly": false,
+  "tension": "high",
+  "requiredFlags": [],
+  "forbiddenFlags": [],
+  "probabilityModifiers": {
+    "iron_expand": 55,
+    "council_scrutiny": -20,
+    "pirate_emboldened": 15
+  },
+  "frame": "商業航道的某節點突然出現鐵衛旗幟的私設關卡。過路商船須繳納「安全費」。貿易商聯合投訴。",
+  "stateModifiers": [
+    {
+      "flag": "iron_expand",
+      "priority": 2,
+      "text": "鐵衛指揮官在報告中稱此為「自發性延伸巡邏」，措辭謹慎但態度篤定。"
+    },
+    {
+      "flag": "council_scrutiny",
+      "priority": 1,
+      "text": "議會調查委員會已將此事列為優先追查項目，傳喚狀正在路上。"
+    }
+  ],
+  "comboOverrides": [],
+  "choices": [
+    {
+      "id": "A",
+      "label": "默許，視為鐵衛自主行動",
+      "effects": { "military": 10, "treasury": 5, "stability": -10 },
+      "plantsFlags": [],
+      "removesFlags": [],
+      "timers": [],
+      "consequence": {
+        "base": "關卡繼續運作。短期財政小有進帳，但商業社群的信任正在流失。",
+        "modifiers": {}
+      }
+    },
+    {
+      "id": "B",
+      "label": "下令撤除關卡，要求鐵衛歸建",
+      "effects": { "military": -10, "stability": 10, "treasury": -5 },
+      "plantsFlags": [],
+      "removesFlags": ["iron_expand"],
+      "timers": [],
+      "consequence": {
+        "base": "命令傳達，關卡在兩天內撤除。鐵衛指揮官的臉色說明了很多事。",
+        "modifiers": {}
+      }
+    },
+    {
+      "id": "C",
+      "label": "將此事移交議會處理",
+      "effects": { "stability": 5, "starDust": -5 },
+      "plantsFlags": ["council_scrutiny"],
+      "removesFlags": [],
+      "timers": [],
+      "consequence": {
+        "base": "議會接手。調查速度很慢，但這不是你的問題了——暫時。",
+        "modifiers": {}
+      }
+    }
+  ]
+}

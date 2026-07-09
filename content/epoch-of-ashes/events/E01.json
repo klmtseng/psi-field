@@ -1,0 +1,64 @@
+{
+  "id": "E01",
+  "type": "seed",
+  "baseProbability": 100,
+  "cycleRange": [1, 3],
+  "onceOnly": true,
+  "tension": "high",
+  "requiredFlags": [],
+  "forbiddenFlags": [],
+  "probabilityModifiers": {},
+  "frame": "運補艦「堅石號」在抵達前48小時失聯。最後訊號顯示航道座標異常。指揮室陷入靜默。",
+  "stateModifiers": [],
+  "comboOverrides": [],
+  "choices": [
+    {
+      "id": "A",
+      "label": "派遣鐵衛艦隊搜索並擴大巡邏範圍",
+      "effects": { "military": 5, "treasury": -10, "stability": -5 },
+      "plantsFlags": ["iron_expand"],
+      "removesFlags": [],
+      "timers": [],
+      "consequence": {
+        "base": "鐵衛艦隊出動，航道沿線出現大量軍事存在。貿易商開始觀望。",
+        "modifiers": {}
+      }
+    },
+    {
+      "id": "B",
+      "label": "要求議會成立調查委員會",
+      "effects": { "stability": 10, "treasury": -5 },
+      "plantsFlags": ["council_scrutiny"],
+      "removesFlags": [],
+      "timers": [],
+      "consequence": {
+        "base": "議會宣布啟動調查。消息傳出，民間稍微安心，但官僚機器開始運轉。",
+        "modifiers": {}
+      }
+    },
+    {
+      "id": "C",
+      "label": "封鎖消息，暗中懷疑流寇所為",
+      "effects": { "stability": -10, "starDust": -5 },
+      "plantsFlags": ["pirate_emboldened"],
+      "removesFlags": [],
+      "timers": [],
+      "consequence": {
+        "base": "謠言在殖民地蔓延。流寇的傳說版本比真相傳播更快。",
+        "modifiers": {}
+      }
+    },
+    {
+      "id": "D",
+      "label": "悄悄向地層民眾徵集情報",
+      "effects": { "stability": -5, "starDust": 10 },
+      "plantsFlags": ["under_armed"],
+      "removesFlags": [],
+      "timers": [],
+      "consequence": {
+        "base": "地層的消息網確實帶回了一些線索——以及你不想看到的武器報告。",
+        "modifiers": {}
+      }
+    }
+  ]
+}

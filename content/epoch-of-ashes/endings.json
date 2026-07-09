@@ -1,0 +1,50 @@
+[
+  {
+    "_note": "fixture 專用，非正典。以下結局為引擎測試設計，旗標條件均可由 §11.2 fixture 旗標/資源達成。",
+    "id": "reform_achieved",
+    "name": "改革者",
+    "condition": {
+      "flags": ["reform_seed"],
+      "resources": { "stability": { "gte": 40 } }
+    },
+    "tone": "hopeful",
+    "text": "你沒有拯救這個殖民地——你讓它有機會拯救自己。改革的火種在你離開辦公室的那天已經無法被撲滅。"
+  },
+  {
+    "id": "iron_order",
+    "name": "鐵律",
+    "condition": {
+      "flags": ["iron_expand", "morale_high"],
+      "resources": { "military": { "gte": 50 } }
+    },
+    "tone": "ambiguous",
+    "text": "秩序恢復了。殖民地的天空不再有流寇的影子。代價是什麼，只有檔案裡的數字知道。"
+  },
+  {
+    "id": "bankruptcy",
+    "name": "財政崩潰",
+    "condition": {
+      "resourceCollapse": "treasury"
+    },
+    "tone": "tragic",
+    "text": "最後一筆帳款無法兌現的那天，整個殖民地才意識到這不是帳單問題，而是存亡問題。"
+  },
+  {
+    "id": "revolution",
+    "name": "民變",
+    "condition": {
+      "resourceCollapse": "stability"
+    },
+    "tone": "tragic",
+    "text": "他們沒有選舉也沒有請願。他們選擇了更古老的方式。歷史會記住今天，但不是以你希望的方式。"
+  },
+  {
+    "id": "defenseless",
+    "name": "無防之地",
+    "condition": {
+      "resourceCollapse": "military"
+    },
+    "tone": "tragic",
+    "text": "最後一艘巡邏艦離港的那天，流寇艦隊在外環列隊等候。殖民地沒有選擇。"
+  }
+]

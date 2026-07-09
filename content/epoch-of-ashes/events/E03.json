@@ -1,0 +1,52 @@
+{
+  "id": "E03",
+  "type": "seed",
+  "baseProbability": 100,
+  "cycleRange": [1, 4],
+  "onceOnly": true,
+  "tension": "high",
+  "requiredFlags": [],
+  "forbiddenFlags": [],
+  "probabilityModifiers": {},
+  "frame": "七號礦區通道坍塌。初步報告：231名礦工受困。救援窗口估計不超過兩個週期。",
+  "stateModifiers": [],
+  "comboOverrides": [],
+  "choices": [
+    {
+      "id": "A",
+      "label": "傾全力救援，不計代價",
+      "effects": { "treasury": -20, "stability": 20, "military": -5 },
+      "plantsFlags": [],
+      "removesFlags": [],
+      "timers": [],
+      "consequence": {
+        "base": "救援隊不眠不休。最終救出187人。殖民地民心短暫凝聚。",
+        "modifiers": {}
+      }
+    },
+    {
+      "id": "B",
+      "label": "有限救援，同時展開礦區調查",
+      "effects": { "treasury": -10, "stability": 5, "starDust": -10 },
+      "plantsFlags": ["council_scrutiny"],
+      "removesFlags": [],
+      "timers": [],
+      "consequence": {
+        "base": "調查報告在三個週期後出爐。礦工家屬的眼神讓官員們無法對視。",
+        "modifiers": {}
+      }
+    },
+    {
+      "id": "C",
+      "label": "封鎖消息，以設備故障結案",
+      "effects": { "stability": -20, "starDust": 10 },
+      "plantsFlags": ["under_armed"],
+      "removesFlags": [],
+      "timers": [],
+      "consequence": {
+        "base": "謊言封住了媒體，但沒有封住礦工社區。地層的憤怒悄悄積累。",
+        "modifiers": {}
+      }
+    }
+  ]
+}
