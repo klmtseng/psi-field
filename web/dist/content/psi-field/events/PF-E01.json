@@ -1,0 +1,40 @@
+{
+  "id": "PF-E01",
+  "type": "seed",
+  "baseProbability": 100,
+  "cycleRange": [1, 2],
+  "onceOnly": true,
+  "tension": "high",
+  "requiredFlags": [],
+  "forbiddenFlags": [],
+  "probabilityModifiers": {},
+  "frame": "你看見它的那一刻，手裡的咖啡杯幾乎脫手。一個黑色正方體，邊長大約三十公分，懸在便利商店門口的腰部高度。沒有支撐，沒有線，沒有任何解釋。它緩緩下沉——不是掉落，而是沉入地面，像石頭沉入水中。周圍的人繼續走路，繼續滑手機。沒有人停下來。你站在那裡，不確定你剛才看見的是真實的還是大腦短路的結果。但你確定一件事：你的手掌開始感覺到一種以前從未有過的輕微震顫，像是某個頻率突然可以被你接收到了。",
+  "stateModifiers": [],
+  "comboOverrides": [],
+  "choices": [
+    {
+      "id": "A",
+      "label": "記錄下來：時間、地點、物體特徵",
+      "effects": { "resonance": 15, "insight": 5, "strain": 3 },
+      "plantsFlags": ["cube_witnessed", "systematic_records"],
+      "removesFlags": [],
+      "timers": [],
+      "consequence": {
+        "base": "你在手機備忘錄裡打下每一個細節。立方體的顏色不是純黑，而是「沒有反光的深色」。下沉速度大約每秒兩公分。持續時間十一秒。這個動作讓你稍微平靜——分類是你面對不可知時的防禦機制。",
+        "modifiers": {}
+      }
+    },
+    {
+      "id": "B",
+      "label": "閉上眼睛，試著重新感受那個震顫",
+      "effects": { "resonance": 25, "strain": 6, "reality": -8 },
+      "plantsFlags": ["cube_witnessed", "obsession"],
+      "removesFlags": [],
+      "timers": [],
+      "consequence": {
+        "base": "你閉上眼睛，人行道上的噪音變遠了。震顫沒有消失——它在你的掌心轉變成一種更深的東西，像是有什麼東西在你意識的邊緣輕輕叩門。你站在那裡整整兩分鐘，直到旁邊有人問你還好嗎。你說沒事，但你知道你不會就這樣算了。",
+        "modifiers": {}
+      }
+    }
+  ]
+}

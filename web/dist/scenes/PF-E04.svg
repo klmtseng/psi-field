@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <!-- E04: 那個人 — 室內空間，空間留白，A2正典：連剪影都不要 -->
+  <!-- 只呈現空間本身，完全的空 -->
+  <defs>
+    <linearGradient id="room04" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0e0e18"/>
+      <stop offset="60%" stop-color="#0c0c14"/>
+      <stop offset="100%" stop-color="#090910"/>
+    </linearGradient>
+    <radialGradient id="centerLight04" cx="50%" cy="40%" r="50%">
+      <stop offset="0%" stop-color="#14141e" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#090910" stop-opacity="1"/>
+    </radialGradient>
+    <filter id="softEdge04">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+  </defs>
+
+  <!-- Room: cold interior, walls only -->
+  <rect width="800" height="500" fill="url(#room04)"/>
+
+  <!-- Perspective floor lines -->
+  <line x1="0" y1="500" x2="400" y2="300" stroke="#13131c" stroke-width="1.5" opacity="0.5"/>
+  <line x1="800" y1="500" x2="400" y2="300" stroke="#13131c" stroke-width="1.5" opacity="0.5"/>
+  <!-- Floor -->
+  <polygon points="0,500 800,500 600,300 200,300" fill="#0a0a12"/>
+  <!-- Ceiling -->
+  <polygon points="0,0 800,0 600,200 200,200" fill="#0d0d16"/>
+  <!-- Left wall -->
+  <polygon points="0,0 200,200 200,300 0,500" fill="#0c0c14"/>
+  <!-- Right wall -->
+  <polygon points="800,0 600,200 600,300 800,500" fill="#0c0c14"/>
+  <!-- Back wall -->
+  <polygon points="200,200 600,200 600,300 200,300" fill="url(#centerLight04)"/>
+
+  <!-- Subtle ceiling seam -->
+  <line x1="200" y1="200" x2="600" y2="200" stroke="#15151f" stroke-width="1" opacity="0.6"/>
+  <!-- Floor seam -->
+  <line x1="200" y1="300" x2="600" y2="300" stroke="#111119" stroke-width="1" opacity="0.5"/>
+
+  <!-- Wall surface detail: horizontal texture lines (wall panelling) -->
+  <line x1="200" y1="225" x2="600" y2="225" stroke="#111119" stroke-width="0.5" opacity="0.3"/>
+  <line x1="200" y1="250" x2="600" y2="250" stroke="#111119" stroke-width="0.5" opacity="0.3"/>
+  <line x1="200" y1="275" x2="600" y2="275" stroke="#111119" stroke-width="0.5" opacity="0.3"/>
+
+  <!-- THE EMPTY CENTER — this is where the person would be; pure void -->
+  <!-- A faint warmth in the center implies recent presence, nothing more -->
+  <ellipse cx="400" cy="255" rx="40" ry="60" fill="#10101a" opacity="0.4" filter="url(#softEdge04)"/>
+
+  <!-- Light source: single overhead, cold -->
+  <ellipse cx="400" cy="205" rx="6" ry="2" fill="#c8d0e0" opacity="0.4"/>
+  <ellipse cx="400" cy="210" rx="40" ry="20" fill="#c8d0e0" opacity="0.03"/>
+
+  <!-- Floor reflection of light -->
+  <ellipse cx="400" cy="295" rx="30" ry="6" fill="#141420" opacity="0.5"/>
+
+  <!-- Corner shadow detail — the room is real, the absence is the point -->
+  <polygon points="200,200 240,220 240,280 200,300" fill="#090910" opacity="0.4"/>
+  <polygon points="600,200 560,220 560,280 600,300" fill="#090910" opacity="0.4"/>
+</svg>

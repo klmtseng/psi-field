@@ -1,0 +1,52 @@
+{
+  "id": "PF-E02",
+  "type": "seed",
+  "baseProbability": 100,
+  "cycleRange": [2, 5],
+  "onceOnly": true,
+  "tension": "mid",
+  "requiredFlags": ["cube_witnessed"],
+  "forbiddenFlags": [],
+  "probabilityModifiers": {},
+  "frame": "深夜。你躺在床上，不打算入睡。你把意識收窄，試圖找回白天的那個頻率。起初什麼都沒有——只有冷氣聲和隔壁街道的機車尾聲。然後，像調頻道一樣，某個雜訊消失了，另一個畫面緩緩浮現。你在一個你從未去過的城市的街角，夜晚，路燈是暖黃色的，但燈桿的形狀不對。空氣有濕度，但不是台灣的那種濕。你知道你還躺在床上。你也知道你正在那條街上。",
+  "stateModifiers": [],
+  "comboOverrides": [],
+  "choices": [
+    {
+      "id": "A",
+      "label": "保持距離，冷靜觀察，試著記住細節",
+      "effects": { "resonance": 10, "insight": 10, "strain": 5 },
+      "plantsFlags": ["systematic_records"],
+      "removesFlags": ["obsession"],
+      "timers": [],
+      "consequence": {
+        "base": "你掃視街景，不試圖走動，只是記憶。路燈間距、地面鋪磚的縫隙形狀、遠處一個招牌的輪廓——文字看不懂，結構類似中文但排列方式不對。你給自己設定了一個退出的訊號：當畫面開始模糊，就放手。第一次觀測，在你的控制之中。",
+        "modifiers": {}
+      }
+    },
+    {
+      "id": "B",
+      "label": "嘗試走動，看看能走多遠",
+      "effects": { "resonance": 20, "strain": 5, "reality": -5, "insight": 5 },
+      "plantsFlags": ["obsession"],
+      "removesFlags": ["systematic_records"],
+      "timers": [],
+      "consequence": {
+        "base": "你試著往前走，腳踩下去有地面的阻力，有回饋——這不是夢。你繞過街角，看見一個廣場，中央有某種裝置，形狀讓你想起黑色立方體但尺寸不同。你想靠近看清楚，畫面卻在這一刻斷掉了，像突然被掐斷的訊號。你在床上坐起來，頭隱隱作痛，但你想要更多。",
+        "modifiers": {}
+      }
+    },
+    {
+      "id": "C",
+      "label": "停下來，讓自己醒過來",
+      "effects": { "reality": 10, "strain": 3, "resonance": 5 },
+      "plantsFlags": [],
+      "removesFlags": [],
+      "timers": [],
+      "consequence": {
+        "base": "你選擇退出。那條街消失，你睜開眼睛，天花板還在那裡。你平躺了幾分鐘，試著記住那個濕度的感覺。你不確定你是否準備好再次進去——但你知道那裡還在，等著被觀測。",
+        "modifiers": {}
+      }
+    }
+  ]
+}

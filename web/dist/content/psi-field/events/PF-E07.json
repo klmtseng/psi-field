@@ -1,0 +1,51 @@
+{
+  "id": "PF-E07",
+  "type": "reactive",
+  "baseProbability": 7,
+  "cycleRange": [5, 16],
+  "onceOnly": true,
+  "tension": "mid",
+  "requiredFlags": [],
+  "forbiddenFlags": [],
+  "probabilityModifiers": { "systematic_records": 30, "cube_witnessed": 10, "reality_bleed": 10 },
+  "frame": "你把所有的觀測紀錄攤開在桌上——手寫的、打字的、用手機錄音轉成的逐字稿。你試圖建立一條時間線：哪一次觀測在哪一個節點，持續了多久，看見了什麼。但你發現了一個問題：某些細節在不同次的觀測裡出現了，但它們不可能同時為真。同一個建築物在兩次觀測中朝向不同的方向。同一條街上的路燈，一次是暖黃色，一次是冷白色。這不是記憶的誤差，因為你有記錄。這是觀測世界本身在不同坍縮中給出了不同的答案。",
+  "stateModifiers": [
+    {
+      "flag": "systematic_records",
+      "priority": 2,
+      "text": "你開始建立一個矛盾清單——不是為了找到答案，而是為了確認矛盾的規模。到目前為止你有九條互相衝突的細節。你把它們排列在一起，觀察它們的結構：哪些是完全不相容的，哪些可能是同一現象的不同切面。這個分類讓你稍微平靜了一點。"
+    },
+    {
+      "flag": "reality_bleed",
+      "priority": 1,
+      "text": "你想起某個現實細節——你公寓樓下的便利商店，你確定它是在左邊，但今天早上你出門時它明明在右邊。你在腦裡重建了整條街的佈局，確認自己沒有走錯出口。但那個偏移感還留著，像是現實也開始給出互相矛盾的版本了。"
+    }
+  ],
+  "comboOverrides": [],
+  "choices": [
+    {
+      "id": "A",
+      "label": "建立矛盾地圖，試圖找出穩定的核心",
+      "effects": { "insight": 20, "strain": 3, "reality": -5 },
+      "plantsFlags": [],
+      "removesFlags": [],
+      "timers": [],
+      "consequence": {
+        "base": "你花了幾個小時整理這些紀錄。你找到了一個東西是穩定的：螺旋樹永遠在同一個位置，角度永遠是一百三十七點五度，不管其他細節怎麼變。這可能是節點的核心，或者說，是它唯一沒有在退相干中變形的部分。這個發現讓insight上升——你知道從哪裡開始找。",
+        "modifiers": {}
+      }
+    },
+    {
+      "id": "B",
+      "label": "放棄建立時間線，承認不連續性是本質",
+      "effects": { "reality": 10, "strain": 5, "resonance": -5 },
+      "plantsFlags": ["stopped_observing"],
+      "removesFlags": [],
+      "timers": [],
+      "consequence": {
+        "base": "你把紀錄收起來，接受了一個前提：觀測世界不是一個連貫的場所，而是每次坍縮都是獨立的。試圖建立統一的時間線是把錯誤的工具應用在錯誤的問題上。這個接受讓你輕了一點，但也讓你意識到你已經習慣的認識工具在這裡可能不適用。",
+        "modifiers": {}
+      }
+    }
+  ]
+}

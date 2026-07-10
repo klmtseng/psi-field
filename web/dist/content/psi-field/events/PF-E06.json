@@ -1,0 +1,63 @@
+{
+  "id": "PF-E06",
+  "type": "reactive",
+  "baseProbability": 8,
+  "cycleRange": [8, 20],
+  "onceOnly": false,
+  "tension": "mid",
+  "requiredFlags": ["reality_bleed"],
+  "forbiddenFlags": ["reality_grounded"],
+  "probabilityModifiers": { "reality_bleed": 30, "obsession": 15, "symbol_found": 10 },
+  "frame": "你沒有刻意進入觀測狀態——你只是在等捷運。但在玻璃車廂門的反射裡，你看見了一個縫隙。不是真實空間裡的縫隙，而是反射本身出現了某種不對的地方：蕨類植物從玻璃的折射角生長出來，只在你直視的那一秒存在，然後消失。月台上的其他人沒有任何反應。你繼續等車，試圖確認這不是疲勞引起的視覺偏差。但你知道它不是。",
+  "stateModifiers": [
+    {
+      "flag": "reality_bleed",
+      "priority": 2,
+      "text": "這已經是本週第三次了。觀測世界的某些元素——不是大量的，只是邊緣性的細節——開始在現實層出現，總是在你沒有預備的時候。你開始習慣雙重校驗：任何你在日常生活中看見的不尋常細節，都可能是真實的，也可能不是。"
+    },
+    {
+      "flag": "symbol_found",
+      "priority": 1,
+      "text": "你想起圍欄上的那個符號。玻璃裡的蕨類，圍欄上的刻痕——不同媒介，但你的大腦在它們之間找到了一條連線。這條連線是真實的嗎，還是你給自己講的故事？"
+    }
+  ],
+  "comboOverrides": [],
+  "choices": [
+    {
+      "id": "A",
+      "label": "用手機拍下玻璃門的反射",
+      "effects": { "insight": 8, "strain": 3, "reality": -5 },
+      "plantsFlags": ["reality_grounded"],
+      "removesFlags": [],
+      "timers": [],
+      "consequence": {
+        "base": "照片裡什麼都沒有——只有月台和對面牆壁的正常反射。你已經預料到這個結果。但你保存了那張照片，因為拍攝的動作讓你覺得你在做什麼，而不是只是站在那裡被動地接收。",
+        "modifiers": {}
+      }
+    },
+    {
+      "id": "B",
+      "label": "閉上眼睛，試著主動召喚那個縫隙",
+      "effects": { "resonance": 15, "strain": 10, "reality": -12 },
+      "plantsFlags": ["reality_grounded"],
+      "removesFlags": [],
+      "timers": [],
+      "consequence": {
+        "base": "你閉上眼睛，月台的噪音變遠了一點。縫隙沒有出現，但你感覺到共振的頻率在調整——像是系統回應了你的意圖，但選擇不立即執行。捷運進站的聲音把你拉回來。",
+        "modifiers": {}
+      }
+    },
+    {
+      "id": "C",
+      "label": "什麼都不做，讓它過去",
+      "effects": { "reality": 10, "resonance": -5, "strain": 3 },
+      "plantsFlags": ["reality_grounded"],
+      "removesFlags": [],
+      "timers": [],
+      "consequence": {
+        "base": "你讓那個影像自己消退。捷運來了，你上車，找了個位置坐下。窗外的城市是正常的城市。你想起第五定律讓你想起的某件事：漫遊者永遠無法確認看到的是訊號還是噪音。也許什麼都不做，也是一種答案。",
+        "modifiers": {}
+      }
+    }
+  ]
+}

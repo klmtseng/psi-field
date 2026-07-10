@@ -1,0 +1,56 @@
+{
+  "id": "PF-E09",
+  "type": "compound",
+  "baseProbability": 0,
+  "cycleRange": [6, 20],
+  "onceOnly": true,
+  "tension": "high",
+  "requiredFlags": ["coordinates_confirmed", "reality_bleed"],
+  "forbiddenFlags": [],
+  "probabilityModifiers": { "coordinates_confirmed": 50, "reality_bleed": 30 },
+  "frame": "你去了那個新竹空地。白天，晴天，一切都非常正常——雜草、土地、遠處的建築工地聲音。然後你看見了圍欄。一道生鏽的鐵絲網圍欄，沿著空地的一側延伸。你走近了，因為你在上面看見了一個刻痕，不像是人為的塗鴉，也不像是鏽蝕的紋路——那個形狀，你在觀測世界的文字系統裡見過。",
+  "stateModifiers": [
+    {
+      "flag": "coordinates_confirmed",
+      "priority": 2,
+      "text": "你把手機螢幕上的座標和眼前的空地並排：這裡就是那四個數字指向的位置。不是完全一致——兩個不同的數字把你帶到的是相鄰的街廓——但你站在這裡，這個空地在觀測世界裡有對應的地點。現在你面對的問題是：這意味著什麼，或者說，這是否意味著任何事情。"
+    },
+    {
+      "flag": "reality_bleed",
+      "priority": 1,
+      "text": "圍欄旁有一棵榕樹，樹根和鐵絲纏繞在一起，電線穿過其中，形成一個密不可分的結構。你站在那裡看了很久，因為這讓你想起在觀測世界的縫隙場景——但你不確定這個聯想是有意義的，還是你的大腦在主動尋找模式。"
+    }
+  ],
+  "comboOverrides": [
+    {
+      "flags": ["coordinates_confirmed", "reality_bleed"],
+      "text": "兩個層次在這一刻短暫疊合：你看見的是現實圍欄，但你記憶裡有觀測世界的對應圖像，而那個刻痕在兩者之間出現了。這不能作為任何確認，但它是你目前為止最具體的交叉點。"
+    }
+  ],
+  "choices": [
+    {
+      "id": "A",
+      "label": "拍攝刻痕，與觀測世界的紀錄對照",
+      "effects": { "insight": 25, "strain": 5 },
+      "plantsFlags": ["symbol_found"],
+      "removesFlags": [],
+      "timers": [],
+      "consequence": {
+        "base": "你拍了七張，不同角度、不同光線。回家後你把照片和手繪紀錄並排：結構相似，不完全一致。一個筆劃的走向相反。但整體形狀是同一族系的東西。你在紀錄本上寫了一行字：「現實層出現了觀測世界的文字系統。部分重合，非全同。」然後你繼續思考這句話本身的意義。",
+        "modifiers": {}
+      }
+    },
+    {
+      "id": "B",
+      "label": "用手指描摹刻痕，試著感受材質",
+      "effects": { "resonance": 20, "strain": 10, "reality": -20 },
+      "plantsFlags": ["symbol_found", "reality_bleed"],
+      "removesFlags": [],
+      "timers": [],
+      "consequence": {
+        "base": "你的指尖沿著刻痕移動。鐵的冷度，鏽的粗糙。然後是一秒鐘的雙重感知：圍欄的質感和另一個表面的質感同時存在——像是你的大腦同時接收了兩個觸覺訊號。你退開一步，回到單一的現實。你的心率沒有完全穩定下來。",
+        "modifiers": {}
+      }
+    }
+  ]
+}

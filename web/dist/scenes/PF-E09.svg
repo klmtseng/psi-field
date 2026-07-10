@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <!-- E09: 圍欄上的符號 — A3錨點 (未知文字，新竹圍欄) -->
+  <defs>
+    <linearGradient id="sky09" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#10121c"/>
+      <stop offset="100%" stop-color="#0c0e14"/>
+    </linearGradient>
+    <linearGradient id="ground09" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0a0c10"/>
+      <stop offset="100%" stop-color="#070810"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Sky: overcast day -->
+  <rect width="800" height="300" fill="url(#sky09)"/>
+  <!-- Subtle cloud layers -->
+  <ellipse cx="200" cy="80" rx="180" ry="40" fill="#121420" opacity="0.4"/>
+  <ellipse cx="600" cy="120" rx="200" ry="35" fill="#121420" opacity="0.3"/>
+  <ellipse cx="400" cy="50" rx="250" ry="30" fill="#111318" opacity="0.3"/>
+
+  <!-- Ground: open lot -->
+  <rect x="0" y="300" width="800" height="200" fill="url(#ground09)"/>
+  <!-- Grass/weeds texture lines -->
+  <line x1="100" y1="350" x2="105" y2="330" stroke="#0e1210" stroke-width="0.8" opacity="0.5"/>
+  <line x1="200" y1="340" x2="204" y2="325" stroke="#0e1210" stroke-width="0.8" opacity="0.4"/>
+  <line x1="600" y1="355" x2="604" y2="336" stroke="#0e1210" stroke-width="0.8" opacity="0.5"/>
+  <line x1="700" y1="345" x2="706" y2="326" stroke="#0e1210" stroke-width="0.8" opacity="0.4"/>
+  <line x1="350" y1="360" x2="352" y2="338" stroke="#0e1210" stroke-width="0.7" opacity="0.4"/>
+  <line x1="450" y1="352" x2="453" y2="333" stroke="#0e1210" stroke-width="0.7" opacity="0.4"/>
+
+  <!-- Distant construction: crane silhouette -->
+  <rect x="620" y="100" width="4" height="200" fill="#0d0f14"/>
+  <rect x="580" y="100" width="44" height="3" fill="#0d0f14"/>
+  <line x1="600" y1="103" x2="624" y2="150" stroke="#0d0f14" stroke-width="1.5"/>
+
+  <!-- FENCE: chain-link / wire fence running across middle -->
+  <!-- Fence posts -->
+  <rect x="50" y="240" width="6" height="180" fill="#1a1c22"/>
+  <rect x="200" y="240" width="6" height="180" fill="#1a1c22"/>
+  <rect x="350" y="235" width="6" height="185" fill="#1a1c22"/>
+  <rect x="500" y="240" width="6" height="180" fill="#1a1c22"/>
+  <rect x="650" y="240" width="6" height="180" fill="#1a1c22"/>
+  <rect x="750" y="245" width="6" height="175" fill="#1a1c22"/>
+
+  <!-- Top wire -->
+  <line x1="50" y1="248" x2="755" y2="248" stroke="#20222e" stroke-width="1.5"/>
+  <!-- Mid wire -->
+  <line x1="50" y1="310" x2="755" y2="310" stroke="#1e2028" stroke-width="1.2"/>
+  <!-- Lower wire -->
+  <line x1="50" y1="370" x2="755" y2="370" stroke="#1e2028" stroke-width="1.2"/>
+  <!-- Diagonal chain-links: suggest rather than fully render -->
+  <path d="M55,248 L70,310 L55,370" fill="none" stroke="#181a24" stroke-width="0.6" opacity="0.5"/>
+  <path d="M85,248 L70,310 L85,370" fill="none" stroke="#181a24" stroke-width="0.6" opacity="0.5"/>
+  <path d="M115,248 L130,310 L115,370" fill="none" stroke="#181a24" stroke-width="0.6" opacity="0.5"/>
+  <path d="M145,248 L130,310 L145,370" fill="none" stroke="#181a24" stroke-width="0.6" opacity="0.5"/>
+  <path d="M260,248 L275,310 L260,370" fill="none" stroke="#181a24" stroke-width="0.6" opacity="0.4"/>
+  <path d="M290,248 L275,310 L290,370" fill="none" stroke="#181a24" stroke-width="0.6" opacity="0.4"/>
+
+  <!-- THE GLYPH: A3 unknown script carved into the fence post -->
+  <!-- On the post at x=350 — this is the focus -->
+  <!-- The glyph: structure resembles Chinese but is wrong -->
+  <!-- Main vertical stroke -->
+  <line x1="353" y1="265" x2="353" y2="310" stroke="#2c3040" stroke-width="2.5"/>
+  <!-- Horizontal cross strokes -->
+  <line x1="346" y1="275" x2="360" y2="275" stroke="#2c3040" stroke-width="2"/>
+  <line x1="346" y1="288" x2="360" y2="288" stroke="#2c3040" stroke-width="2"/>
+  <!-- Diagonal branch (wrong direction vs Chinese convention) -->
+  <line x1="353" y1="288" x2="364" y2="302" stroke="#2c3040" stroke-width="1.8"/>
+  <!-- Small dot mark -->
+  <circle cx="360" cy="270" r="2" fill="#2c3040"/>
+  <!-- Bottom spread — not how Chinese characters end -->
+  <line x1="353" y1="310" x2="344" y2="318" stroke="#2c3040" stroke-width="1.5"/>
+  <line x1="353" y1="310" x2="362" y2="317" stroke="#2c3040" stroke-width="1.5"/>
+
+  <!-- Rust marks around the glyph: old but deliberate -->
+  <rect x="342" y="260" width="22" height="65" fill="none" stroke="#1c1820" stroke-width="0.5" opacity="0.6"/>
+
+  <!-- Banyan tree roots integrating with fence:榕樹 entangled (G場景) -->
+  <path d="M680,300 Q700,340 720,380 Q700,390 690,370 Q710,360 680,380"
+        fill="none" stroke="#141818" stroke-width="3" opacity="0.7"/>
+  <path d="M700,310 Q690,360 700,400" fill="none" stroke="#121616" stroke-width="2.5" opacity="0.6"/>
+  <!-- Wire threading through roots -->
+  <path d="M680,312 Q700,320 755,310" fill="none" stroke="#1e2028" stroke-width="1.2"/>
+</svg>

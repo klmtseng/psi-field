@@ -1,0 +1,12 @@
+{
+  "id": "psi-field",
+  "name": "Ψ-Field：漫遊者",
+  "maxCycle": 20,
+  "defaultEnding": "unfinished_observation",
+  "resources": {
+    "reality":   { "name": "現實感",   "initial": 70, "zeroConsequence": "ending:dissolution",  "maxConsequence": null },
+    "resonance": { "name": "共振強度", "initial": 30, "zeroConsequence": null,                  "maxConsequence": null },
+    "strain":    { "name": "身體負荷", "initial": 20, "zeroConsequence": null,                  "maxConsequence": "ending:collapse" },
+    "insight":   { "name": "線索",     "initial": 0,  "zeroConsequence": null,                  "maxConsequence": null }
+  }
+}
