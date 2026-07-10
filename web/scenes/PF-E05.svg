@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <!-- E05: 搜索無果 — 空曠都市節點，person_lost，徒勞的搜尋感 -->
+  <defs>
+    <linearGradient id="sky05" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0a0c14"/>
+      <stop offset="50%" stop-color="#0c0e18"/>
+      <stop offset="100%" stop-color="#080a10"/>
+    </linearGradient>
+    <radialGradient id="fog05" cx="50%" cy="70%" r="60%">
+      <stop offset="0%" stop-color="#10121c" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#080a10" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blur05">
+      <feGaussianBlur stdDeviation="3"/>
+    </filter>
+  </defs>
+  <rect width="800" height="500" fill="url(#sky05)"/>
+
+  <!-- Observed world: open plaza, emptied -->
+  <rect x="0" y="350" width="800" height="150" fill="#07080e"/>
+  <!-- Grid of paving tiles — too regular, slightly off -->
+  <line x1="0" y1="380" x2="800" y2="380" stroke="#0e1018" stroke-width="0.8" opacity="0.5"/>
+  <line x1="0" y1="410" x2="800" y2="410" stroke="#0e1018" stroke-width="0.8" opacity="0.5"/>
+  <line x1="0" y1="440" x2="800" y2="440" stroke="#0e1018" stroke-width="0.8" opacity="0.5"/>
+  <!-- Vertical grid lines -->
+  <line x1="100" y1="350" x2="100" y2="500" stroke="#0e1018" stroke-width="0.5" opacity="0.4"/>
+  <line x1="200" y1="350" x2="200" y2="500" stroke="#0e1018" stroke-width="0.5" opacity="0.4"/>
+  <line x1="300" y1="350" x2="300" y2="500" stroke="#0e1018" stroke-width="0.5" opacity="0.4"/>
+  <line x1="400" y1="350" x2="400" y2="500" stroke="#0e1018" stroke-width="0.5" opacity="0.4"/>
+  <line x1="500" y1="350" x2="500" y2="500" stroke="#0e1018" stroke-width="0.5" opacity="0.4"/>
+  <line x1="600" y1="350" x2="600" y2="500" stroke="#0e1018" stroke-width="0.5" opacity="0.4"/>
+  <line x1="700" y1="350" x2="700" y2="500" stroke="#0e1018" stroke-width="0.5" opacity="0.4"/>
+
+  <!-- Building facades: blank, windows mostly dark -->
+  <rect x="0" y="100" width="130" height="250" fill="#0b0d16"/>
+  <rect x="140" y="130" width="100" height="220" fill="#0c0e18"/>
+  <rect x="580" y="110" width="120" height="240" fill="#0b0d16"/>
+  <rect x="710" y="140" width="90" height="210" fill="#0c0e18"/>
+  <!-- Central building: taller, center is empty -->
+  <rect x="300" y="60" width="200" height="290" fill="#0a0c15"/>
+
+  <!-- Window grids — dark, one random lit -->
+  <rect x="15" y="120" width="15" height="15" fill="#0f1020" opacity="0.7"/>
+  <rect x="35" y="120" width="15" height="15" fill="#0f1020" opacity="0.7"/>
+  <rect x="15" y="140" width="15" height="15" fill="#131424" opacity="0.5"/>
+  <rect x="35" y="140" width="15" height="15" fill="#0f1020" opacity="0.7"/>
+  <rect x="15" y="160" width="15" height="15" fill="#0f1020" opacity="0.7"/>
+  <rect x="35" y="160" width="15" height="15" fill="#1a1c30" opacity="0.3"/><!-- one lit, cold blue -->
+  <!-- Central building windows — all dark -->
+  <rect x="320" y="90" width="20" height="20" fill="#0c0e16" opacity="0.6"/>
+  <rect x="350" y="90" width="20" height="20" fill="#0c0e16" opacity="0.6"/>
+  <rect x="380" y="90" width="20" height="20" fill="#0c0e16" opacity="0.6"/>
+  <rect x="410" y="90" width="20" height="20" fill="#0c0e16" opacity="0.6"/>
+  <rect x="440" y="90" width="20" height="20" fill="#0c0e16" opacity="0.6"/>
+  <rect x="320" y="120" width="20" height="20" fill="#0c0e16" opacity="0.6"/>
+  <rect x="350" y="120" width="20" height="20" fill="#0c0e16" opacity="0.6"/>
+  <rect x="380" y="120" width="20" height="20" fill="#0c0e16" opacity="0.6"/>
+  <rect x="410" y="120" width="20" height="20" fill="#0c0e16" opacity="0.6"/>
+  <rect x="440" y="120" width="20" height="20" fill="#0c0e16" opacity="0.6"/>
+
+  <!-- Fog layer over the empty plaza -->
+  <rect x="0" y="340" width="800" height="80" fill="url(#fog05)"/>
+
+  <!-- Doorway of central building: open but dark, no one -->
+  <rect x="375" y="280" width="50" height="70" fill="#06070c"/>
+  <rect x="377" y="282" width="46" height="68" fill="#04050a"/>
+
+  <!-- Faint search-path circles: you have been here, looking -->
+  <circle cx="250" cy="390" r="12" fill="none" stroke="#15182a" stroke-width="1" opacity="0.4"/>
+  <circle cx="550" cy="410" r="10" fill="none" stroke="#15182a" stroke-width="1" opacity="0.35"/>
+  <circle cx="400" cy="430" r="15" fill="none" stroke="#15182a" stroke-width="0.8" opacity="0.3"/>
+</svg>

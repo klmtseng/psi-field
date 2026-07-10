@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <!-- E06: 疊加察覺 (reality_bleed) — A6疊加態場景：台灣日常 × 觀測滲透 -->
+  <!-- 基底：通勤列車車廂 (E場景：現代人退相干) -->
+  <defs>
+    <linearGradient id="train06" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0e1018"/>
+      <stop offset="100%" stop-color="#0a0c14"/>
+    </linearGradient>
+    <linearGradient id="window06" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0c1020"/>
+      <stop offset="50%" stop-color="#101520"/>
+      <stop offset="100%" stop-color="#0c1020"/>
+    </linearGradient>
+    <filter id="bleed06">
+      <feGaussianBlur stdDeviation="2" result="b"/>
+      <feColorMatrix in="b" type="matrix"
+        values="0.8 0.2 0.4 0 0  0.1 0.8 0.3 0 0  0.4 0.1 0.9 0 0  0 0 0 0.6 0"/>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Train car interior -->
+  <rect width="800" height="500" fill="url(#train06)"/>
+  <!-- Ceiling -->
+  <rect x="0" y="0" width="800" height="60" fill="#0c0e16"/>
+  <!-- Handrails -->
+  <line x1="0" y1="80" x2="800" y2="80" stroke="#1a1c28" stroke-width="3"/>
+  <!-- Vertical poles -->
+  <rect x="150" y="80" width="4" height="340" fill="#181a26" rx="2"/>
+  <rect x="400" y="80" width="4" height="340" fill="#181a26" rx="2"/>
+  <rect x="650" y="80" width="4" height="340" fill="#181a26" rx="2"/>
+
+  <!-- Window strips: showing outside city blur -->
+  <rect x="30" y="95" width="160" height="100" fill="url(#window06)" rx="3"/>
+  <rect x="210" y="95" width="160" height="100" fill="url(#window06)" rx="3"/>
+  <rect x="430" y="95" width="160" height="100" fill="url(#window06)" rx="3"/>
+  <rect x="610" y="95" width="160" height="100" fill="url(#window06)" rx="3"/>
+  <!-- City blur streaks in windows -->
+  <line x1="40" y1="120" x2="185" y2="120" stroke="#18202e" stroke-width="2" opacity="0.5"/>
+  <line x1="40" y1="140" x2="185" y2="140" stroke="#181e2c" stroke-width="1.5" opacity="0.4"/>
+  <line x1="40" y1="160" x2="185" y2="160" stroke="#18202e" stroke-width="2" opacity="0.5"/>
+
+  <!-- Passengers: silhouettes, all wearing earphones (退相干), no faces -->
+  <ellipse cx="100" cy="310" rx="20" ry="40" fill="#0c0e18"/>
+  <ellipse cx="100" cy="272" rx="14" ry="14" fill="#0c0e18"/>
+  <!-- Earphones hint -->
+  <line x1="93" y1="272" x2="88" y2="282" stroke="#1a1c28" stroke-width="1.5"/>
+  <line x1="107" y1="272" x2="112" y2="282" stroke="#1a1c28" stroke-width="1.5"/>
+
+  <ellipse cx="300" cy="315" rx="20" ry="38" fill="#0d0f1a"/>
+  <ellipse cx="300" cy="278" rx="13" ry="13" fill="#0d0f1a"/>
+  <line x1="293" y1="278" x2="288" y2="288" stroke="#1a1c28" stroke-width="1.5"/>
+  <line x1="307" y1="278" x2="312" y2="288" stroke="#1a1c28" stroke-width="1.5"/>
+
+  <ellipse cx="500" cy="312" rx="22" ry="41" fill="#0c0e18"/>
+  <ellipse cx="500" cy="273" rx="14" ry="14" fill="#0c0e18"/>
+  <line x1="493" y1="273" x2="488" y2="283" stroke="#1a1c28" stroke-width="1.5"/>
+  <line x1="507" y1="273" x2="512" y2="283" stroke="#1a1c28" stroke-width="1.5"/>
+
+  <ellipse cx="700" cy="308" rx="19" ry="37" fill="#0d0f1a"/>
+  <ellipse cx="700" cy="272" rx="13" ry="13" fill="#0d0f1a"/>
+
+  <!-- Seats -->
+  <rect x="60" y="350" width="80" height="40" fill="#101218" rx="3"/>
+  <rect x="260" y="350" width="80" height="40" fill="#101218" rx="3"/>
+  <rect x="460" y="350" width="80" height="40" fill="#101218" rx="3"/>
+  <rect x="660" y="350" width="80" height="40" fill="#101218" rx="3"/>
+  <!-- Floor -->
+  <rect x="0" y="420" width="800" height="80" fill="#090b12"/>
+
+  <!-- REALITY BLEED overlay: observation world geometry bleeding through -->
+  <!-- The window shows something that isn't the city outside -->
+  <rect x="430" y="95" width="160" height="100" fill="#0c1824" opacity="0.5" rx="3"/>
+  <!-- Observation world shapes in the "wrong" window -->
+  <path d="M440,110 Q480,130 520,105 Q560,80 590,115 Q560,150 510,155 Q460,158 440,140 Z"
+        fill="none" stroke="#1e2848" stroke-width="1" opacity="0.5"/>
+  <!-- A3 hint: unreadable glyph in the observation window -->
+  <text x="490" y="155" font-size="10" fill="#2a3060" opacity="0.5" font-family="monospace">⊠⊟</text>
+
+  <!-- Edge light bleed (reality_bleed CSS class effect previewed here) -->
+  <rect x="0" y="0" width="5" height="500" fill="#1a0a20" opacity="0.3"/>
+  <rect x="795" y="0" width="5" height="500" fill="#1a0a20" opacity="0.3"/>
+</svg>
