@@ -7,7 +7,10 @@
     "validate": "node --import tsx/esm tools/validator/index.ts",
     "simulate": "node --import tsx/esm tools/simulator/index.ts",
     "test": "node --import tsx/esm --test tools/validator/tests/validator.test.ts engine/tests/flags.test.ts engine/tests/probability.test.ts engine/tests/assembly.test.ts engine/tests/scheduler.test.ts engine/tests/integration.test.ts tools/simulator/tests/simulator.test.ts engine/tests/step_api.test.ts",
-    "build": "tsc --noEmit"
+    "build": "tsc --noEmit",
+    "build:web": "node web/build.mjs",
+    "serve:web": "node web/serve.mjs",
+    "test:e2e": "node --import tsx/esm web/e2e/psi-field.e2e.ts"
   },
   "devDependencies": {
     "ajv": "^8.12.0",
