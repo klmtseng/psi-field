@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <!-- E01: 便利商店夜景 + 下沉的黑色方塊 -->
+  <!-- Sky gradient: deep night -->
+  <defs>
+    <linearGradient id="sky01" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0a0a1a"/>
+      <stop offset="100%" stop-color="#1a1a2e"/>
+    </linearGradient>
+    <linearGradient id="ground01" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#111120"/>
+      <stop offset="100%" stop-color="#080810"/>
+    </linearGradient>
+    <filter id="glow01">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <!-- Sky -->
+  <rect width="800" height="500" fill="url(#sky01)"/>
+  <!-- City silhouette: low-rise urban blocks -->
+  <rect x="0" y="300" width="800" height="200" fill="url(#ground01)"/>
+  <!-- Buildings: varied heights, dark silhouettes -->
+  <rect x="20" y="260" width="60" height="240" fill="#0d0d1f"/>
+  <rect x="90" y="230" width="45" height="270" fill="#0e0e22"/>
+  <rect x="145" y="250" width="80" height="250" fill="#0b0b1c"/>
+  <rect x="235" y="200" width="55" height="300" fill="#0f0f24"/>
+  <rect x="300" y="240" width="70" height="260" fill="#0c0c1e"/>
+  <rect x="380" y="210" width="90" height="290" fill="#0d0d20"/>
+  <rect x="480" y="250" width="50" height="250" fill="#0b0b1c"/>
+  <rect x="540" y="230" width="65" height="270" fill="#0e0e22"/>
+  <rect x="615" y="200" width="80" height="300" fill="#0c0c20"/>
+  <rect x="705" y="220" width="95" height="280" fill="#0d0d21"/>
+  <!-- Convenience store: bright warm rectangle at street level -->
+  <rect x="280" y="310" width="200" height="100" fill="#1a1a0a" rx="2"/>
+  <rect x="285" y="315" width="190" height="90" fill="#2a2500" rx="1"/>
+  <!-- Store windows glowing warm -->
+  <rect x="295" y="325" width="80" height="60" fill="#3d3200" opacity="0.9"/>
+  <rect x="385" y="325" width="80" height="60" fill="#3d3200" opacity="0.9"/>
+  <!-- Warm glow spilling onto pavement -->
+  <ellipse cx="380" cy="415" rx="130" ry="20" fill="#2a2000" opacity="0.5"/>
+  <!-- Street: dark asphalt -->
+  <rect x="0" y="410" width="800" height="90" fill="#0a0a12"/>
+  <!-- Pavement reflections from streetlights -->
+  <ellipse cx="150" cy="430" rx="40" ry="6" fill="#1a1a28" opacity="0.4"/>
+  <ellipse cx="620" cy="430" rx="40" ry="6" fill="#1a1a28" opacity="0.4"/>
+  <!-- BLACK CUBE: A1 錨點 — sinking into reality surface -->
+  <!-- Outer cube shadow -->
+  <rect x="348" y="358" width="48" height="48" fill="#000000" opacity="0.3" rx="1" transform="translate(4,4)"/>
+  <!-- Main cube face (matte, no reflection — "沒有反光的深色") -->
+  <rect x="348" y="358" width="48" height="48" fill="#030303" rx="1"/>
+  <!-- Top face of cube (slight angle illusion) -->
+  <polygon points="348,358 396,358 388,350 340,350" fill="#050505"/>
+  <!-- Right face of cube -->
+  <polygon points="396,358 396,406 388,398 388,350" fill="#020202"/>
+  <!-- Cube is "sinking" — lower half dissolves into ground -->
+  <rect x="348" y="382" width="48" height="24" fill="#0a0a12" opacity="0.7"/>
+  <!-- Subtle vertical distortion lines around the sinking point -->
+  <line x1="360" y1="400" x2="358" y2="420" stroke="#1a1a30" stroke-width="0.5" opacity="0.4"/>
+  <line x1="372" y1="402" x2="370" y2="425" stroke="#1a1a30" stroke-width="0.5" opacity="0.4"/>
+  <line x1="384" y1="400" x2="382" y2="420" stroke="#1a1a30" stroke-width="0.5" opacity="0.4"/>
+  <!-- People silhouettes at street level: no one is looking -->
+  <ellipse cx="200" cy="405" rx="8" ry="16" fill="#050510"/>
+  <ellipse cx="220" cy="403" rx="7" ry="15" fill="#050510"/>
+  <ellipse cx="500" cy="408" rx="8" ry="14" fill="#050510"/>
+  <ellipse cx="520" cy="406" rx="7" ry="13" fill="#050510"/>
+  <!-- Streetlights: cold blue-white poles -->
+  <rect x="148" y="280" width="4" height="130" fill="#111118"/>
+  <circle cx="150" cy="278" r="5" fill="#c8d4e8" filter="url(#glow01)"/>
+  <rect x="618" y="280" width="4" height="130" fill="#111118"/>
+  <circle cx="620" cy="278" r="5" fill="#c8d4e8" filter="url(#glow01)"/>
+</svg>

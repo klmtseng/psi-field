@@ -6,12 +6,14 @@
   "scripts": {
     "validate": "node --import tsx/esm tools/validator/index.ts",
     "simulate": "node --import tsx/esm tools/simulator/index.ts",
-    "test": "node --import tsx/esm --test tools/validator/tests/validator.test.ts engine/tests/flags.test.ts engine/tests/probability.test.ts engine/tests/assembly.test.ts engine/tests/scheduler.test.ts engine/tests/integration.test.ts tools/simulator/tests/simulator.test.ts",
+    "test": "node --import tsx/esm --test tools/validator/tests/validator.test.ts engine/tests/flags.test.ts engine/tests/probability.test.ts engine/tests/assembly.test.ts engine/tests/scheduler.test.ts engine/tests/integration.test.ts tools/simulator/tests/simulator.test.ts engine/tests/step_api.test.ts",
     "build": "tsc --noEmit"
   },
   "devDependencies": {
-    "typescript": "^5.4.0",
+    "ajv": "^8.12.0",
+    "esbuild": "^0.28.1",
+    "playwright": "^1.61.1",
     "tsx": "^4.7.0",
-    "ajv": "^8.12.0"
+    "typescript": "^5.4.0"
   }
 }
